@@ -914,6 +914,8 @@ def hop(p, a, b, h=220):
 # ================================================================ runner
 def load_episode(path):
     """Executes the episode file inside this module's namespace (it uses the drawing helpers above)."""
+    dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dolls.py")
+    exec(compile(open(dp, encoding="utf-8").read(), dp, "exec"), globals())   # bonequinhos humanos
     code = open(path, encoding="utf-8").read()
     exec(compile(code, path, "exec"), globals())
     return [(n, SCENE_FUNCS[n], TIM[n]["T"]) for n in ORDER]

@@ -41,28 +41,28 @@ A receita precisa ser **acompanhada na prática**:
   `tiny_egg` (ovo que racha), `whisk`, `bottle`, `flames`, `towel_plate`, `sugar_dish`, `counter`, `hop`, `stream`.
   Copie as que precisar para o episódio novo.
 
-## Episódios REALISTAS (intercalados com os animados)
-Elenco realista fixo, sempre o mesmo (pessoas inventadas, geradas por IA, nunca gente famosa):
-| Personagem | Imagem de referência | Voz (voice_id) | Jeito |
-|---|---|---|---|
-| **Tia Zezé**, cozinheira brasileira escandalosa, ~55 anos, lenço vermelho, argolas douradas, avental vermelho de bolinha | `assets/cast/zeze.png` | Mariana `tZ2oxQJXfOrGrN7iKnta` | gargalhada alta, "Ô LÁ EM CASA!", "minha gente", grita "JUNINHO!". Também narra os passos (falante `narr`, legenda "TIA ZEZÉ"). |
-| **Juninho**, sobrinho guloso e atrapalhado, ~20 anos, cabelo cacheado, camiseta verde, gorro de Papai Noel | `assets/cast/juninho.png` | Zel `O4zHchxaTYyyLhoM3tNt` | belisca a comida, faz drama, "desmaia", reclama de esperar. |
+## Episódios com BONEQUINHOS (intercalados com os animados) — formato aprovado pelo usuário
+Tia Zezé e Juninho são **bonequinhos humanos 2D** desenhados por `scripts/dolls.py` (`draw_doll(ctx, ZEZE|JUNINHO, x, y_pés, t, ...)`).
+Eles PRECISAM se mexer o tempo todo e interagir em todas as cenas (o usuário reprovou imagens paradas):
+dançar, apontar, arremessar o ingrediente da mão para o recipiente (`targetR` = alvo da mão no mundo; use `d.hands`
+para saber onde a mão está), correr (`walk`), chorar (`tears`), desmaiar (`rot`, `mood="dizzy"`), comer escondido
+(`cheeks_full`), pegar coisas um do outro (`hold`). Humores: happy, laugh, sly, angry, shock, scared, cry, dizzy, closed.
+Poses de braço: rest, hip, up, wave, talk, face, heart, front, fan, dance, mouth.
+| Personagem | Voz (voice_id) | Jeito |
+|---|---|---|
+| **Tia Zezé** (lenço vermelho, argolas, avental de bolinha) | Mariana `tZ2oxQJXfOrGrN7iKnta` | escandalosa, gargalhada, "Ô LÁ EM CASA!", grita "JUNINHO!". Narra os passos (`narr`, `NARRATOR="zeze"`, `CAPTION_NAME="TIA ZEZÉ"`). |
+| **Juninho** (gorro de Papai Noel, camiseta verde, pacote CROC!) | Zel `O4zHchxaTYyyLhoM3tNt` | guloso, dramático, sentimental, desmaia, chora, belisca tudo. |
 
-Receita de produção (custa ~12 mil créditos; ver regra de alternância no prompt diário):
-1. Vozes: 3 chamadas TTS (falas da Zezé, narração da Zezé, falas do Juninho), `generations_count: 1`.
-2. Fotos (fluxo do ElevenLabs, `generations_count: 1`, sempre defina `aspect_ratio`!):
-   - ingredientes da receita: `bytedance-seedream-5-lite`, 1:1, "isolated on a pure white seamless background";
-     recorte com o script do episódio de referência (alfa pela distância do branco; para itens brancos use máscara por limiar + preencher buracos).
-   - recipiente vazio no cenário (9:16) e o prato PRONTO (9:16), `bytedance-seedream-5-lite`.
-   - NÃO gere retratos novos: use `assets/cast/*.png` (consistência). Expressão diferente → edição com referência.
-   - Confira se nenhuma marca real aparece (embalagens!). Se aparecer, cubra com um rótulo genérico.
-3. 2 clipes falados da Tia Zezé (abertura e despedida) com `bytedance-omnihuman-v1.5` (720p): hospede o mp3 da fala
-   no repositório de vídeos (raw.githubusercontent) → `creative_attach_reference_file` → nó de imagem do retrato
-   (`creative_attach_reference_file` com o raw do retrato) → nó omnihuman ligado aos dois → `creative_run_flow_nodes`.
-   Extraia os quadros: `ffmpeg -i clip.mp4 -vf "fps=30,scale=1080:1914" -q:v 3 fr_z0/%04d.jpg`.
-4. Episódio: copie `episodes/salpicao_real.py` (tigela com geometria `BOWL`, ingredientes caindo com `drop_in`,
-   contador, Juninho tombando, relógio, receita pronta). Mídia na pasta apontada por `MEDIA`.
-   Ajuste `BOWL` olhando a foto do recipiente nova.
+Cenário e comida são FOTOS realistas por IA (pasta `MEDIA`):
+- `tigela.png`: cozinha de Natal com tigela de vidro. Para receitas de tigela REUTILIZE `assets/set/cozinha_tigela.png`
+  (a geometria `BOWL` do episódio de referência já bate com ela). Para outro recipiente (panela, forma, travessa) gere uma
+  foto 9:16 nova com `bytedance-seedream-5-lite` e ajuste a geometria conferindo stills.
+- `cut_<ingrediente>.png`: um por ingrediente, `bytedance-seedream-5-lite` 1:1 "isolated on a pure white seamless
+  background", recortado (alfa pela distância do branco; item branco → máscara por limiar + preencher buracos).
+- `pronto.png`: o prato pronto, 9:16.
+- Nada de marca real em embalagem (use `croc_bag` ou rótulo genérico).
+Custo típico: vozes ~1.400 + fotos ~2.200 créditos. Modelo de código: `episodes/salpicao_bonecos.py`.
+Rode o engine com `MEDIA=/caminho/da/midia`.
 
 ## Regras de humor (o usuário pediu para ser MUITO engraçado)
 - Misture as três coisas em todo episódio: **pastelão físico** (tombo, desmaio, espirro, algo voando),
