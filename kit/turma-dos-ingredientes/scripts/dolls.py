@@ -37,18 +37,22 @@ class Doll:
 
 def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", armR="rest", targetL=None, targetR=None,
               look=(0, 0), lean=0.0, rot=0.0, jump=0.0, bounce=1.0, tears=0.0, sweat=False, cheeks_full=0.0,
-              walk=0.0, seed=0.0, hold=None):
+              walk=0.0, seed=0.0, hold=None, explode=0.0):
     """desenha o bonequinho; devolve posições (mundo) das mãos em d.hands['L'/'R'].
-    targetL/R: alvo absoluto (mundo) para a mão, substitui a pose. hold: função(ctx, hx, hy) desenhada na mão direita."""
+    targetL/R: alvo absoluto (mundo) para a mão, substitui a pose. hold: função(ctx, hx, hy) desenhada na mão direita.
+    explode (0..1): reação EXPLOSIVA — o boneco infla, treme, pula, solta fumaça pelas orelhas e marca de raiva."""
     s = s or d.s
     tk = talk_amt(t + seed, talk)
     w = t + seed
-    hop = abs(math.sin(w * 3.1)) * 10 * bounce + jump
+    hop = abs(math.sin(w * 3.1)) * 10 * bounce + jump + explode * abs(math.sin(w * 18)) * 40
+    squash = 1 + 0.06 * math.cos(w * 6.2) * min(bounce, 2) + 0.12 * explode * math.sin(w * 36)
     breath = 1 + 0.015 * math.sin(w * 2.2)
     sway = 0.035 * math.sin(w * 1.7) * bounce + lean + (0.05 * math.sin(w * 9) if talk else 0)
     # sombra
     ellipse(ctx, x, y + 4, 120 * s * (1 - min(jump, 300) / 700), 20 * s); ctx.set_source_rgba(0, 0, 0, 0.22); ctx.fill()
-    ctx.save(); ctx.translate(x, y - hop * s); ctx.rotate(rot); ctx.scale(s, s)
+    shx = explode * 9 * math.sin(w * 63)
+    ctx.save(); ctx.translate(x + shx * s, y - hop * s); ctx.rotate(rot + explode * 0.05 * math.sin(w * 41))
+    ctx.scale(s * (2 - squash) ** 0.5, s * squash)
     M = ctx.get_matrix()
     # pernas (com passada quando caminha)
     for side in (-1, 1):
@@ -195,6 +199,16 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         ctx.move_to(-30, my + 6); ctx.curve_to(-10, my + 18, 20, my + 12, 36, my - 8); ctx.set_line_width(8); ctx.set_source_rgb(*lip); ctx.stroke()
     else:
         ctx.new_path(); ctx.arc(0, my - 14, 40, 0.2 * math.pi, 0.8 * math.pi); ctx.set_line_width(8); ctx.set_source_rgb(*lip); ctx.stroke()
+    if explode > 0.05:   # fumaça pelas orelhas + marca de raiva + cabelo arrepiado
+        for side in (-1, 1):
+            for k in range(3):
+                ph = (t * 2.2 + k / 3) % 1
+                ctx.set_source_rgba(1, 1, 1, 0.85 * (1 - ph) * explode)
+                ctx.arc(side * (130 + ph * 90), cy - 10 - ph * 120, 18 + ph * 26, 0, 2 * math.pi); ctx.fill()
+        ctx.save(); ctx.translate(70, cy - 70); ctx.scale(explode, explode); ctx.set_source_rgb(*RED); ctx.set_line_width(9)
+        for a in range(4):
+            ctx.save(); ctx.rotate(a * math.pi / 2); ctx.move_to(6, -6); ctx.curve_to(10, -22, 24, -22, 26, -8); ctx.stroke(); ctx.restore()
+        ctx.restore()
     ctx.restore()   # cabeça
     ctx.restore()   # tronco
     ctx.restore()   # corpo
@@ -228,3 +242,27 @@ def croc_bag(ctx, x, y, s=1.0, rot=0.0, open_=True):
         ctx.set_source_rgb(*hexc('e8a93a')); ctx.set_line_width(5)
         for k in range(7): ctx.move_to(-30 + k * 10, -66); ctx.line_to(-38 + k * 13, -100 - (k % 3) * 8); ctx.stroke()
     ctx.restore()
+
+
+def chinelo(ctx, x, y, rot=0.0, s=1.0):
+    """o chinelo da Tia Zezé (arma familiar clássica)"""
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    ellipse(ctx, 0, 0, 34, 78); fill_stroke(ctx, hexc('2f7de1'), 6)
+    ellipse(ctx, 0, 4, 26, 66); ctx.set_source_rgb(*hexc('ffd84d')); ctx.fill()
+    ctx.set_source_rgb(*hexc('2f7de1')); ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(-24, 10); ctx.line_to(0, -40); ctx.line_to(24, 10); ctx.stroke()
+    ctx.restore()
+
+def chinelo_throw(ctx, p, a, b, h=260):
+    """chinelo voando girando de a até b (p 0..1) — use com sfx 'trip' no impacto"""
+    if p <= 0 or p >= 1: return
+    x = lerp(a[0], b[0], p); y = lerp(a[1], b[1], p) - math.sin(p * math.pi) * h
+    chinelo(ctx, x, y, rot=p * 14, s=0.9)
+
+def bonk(ctx, x, y, t, t0):
+    """estrela de impacto 'POF!' onde o chinelo acerta"""
+    u = t - t0
+    if 0 <= u < 0.6:
+        q = back_out(clamp(u / 0.15)) * (1 - max(0, u - 0.4) / 0.2)
+        ctx.save(); ctx.translate(x, y); ctx.scale(q, q); star(ctx, 0, 0, 70, (1, 0.9, 0.3))
+        text_c(ctx, "POF!", 0, 16, 46, RED, outline=(1, 1, 1), ow=10); ctx.restore()

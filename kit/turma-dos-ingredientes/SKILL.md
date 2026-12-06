@@ -53,7 +53,8 @@ Eles PRECISAM se mexer o tempo todo e interagir em todas as cenas (o usuário re
 dançar, apontar, arremessar o ingrediente da mão para o recipiente (`targetR` = alvo da mão no mundo; use `d.hands`
 para saber onde a mão está), correr (`walk`), chorar (`tears`), desmaiar (`rot`, `mood="dizzy"`), comer escondido
 (`cheeks_full`), pegar coisas um do outro (`hold`). Humores: happy, laugh, sly, angry, shock, scared, cry, dizzy, closed.
-Poses de braço: rest, hip, up, wave, talk, face, heart, front, fan, dance, mouth.
+Poses de braço: rest, hip, up, wave, talk, face, heart, front, fan, dance, mouth. Reação explosiva: `explode=1`.
+Props: `croc_bag` (batata palha genérica), `chinelo`, `chinelo_throw`, `bonk`.
 | Personagem | Voz (voice_id) | Jeito |
 |---|---|---|
 | **Tia Zezé** (lenço vermelho, argolas, avental de bolinha) | Mariana `tZ2oxQJXfOrGrN7iKnta` | escandalosa, gargalhada, "Ô LÁ EM CASA!", grita "JUNINHO!". Narra os passos (`narr`, `NARRATOR="zeze"`, `CAPTION_NAME="TIA ZEZÉ"`). |
@@ -69,6 +70,20 @@ Cenário e comida são FOTOS realistas por IA (pasta `MEDIA`):
 - Nada de marca real em embalagem (use `croc_bag` ou rótulo genérico).
 Custo típico: vozes ~1.400 + fotos ~2.200 créditos. Modelo de código: `episodes/salpicao_bonecos.py`.
 Rode o engine com `MEDIA=/caminho/da/midia`.
+
+## Personalidade: MAIS engraçados, FAMILIARES e EXPLOSIVOS (pedido do usuário)
+Pense numa família brasileira de verdade, exagerada até o limite. Em TODO episódio:
+- **Pelo menos 1 explosão por personagem principal**: `draw_doll(..., explode=1)` (infla, treme, pula, solta fumaça,
+  marca de raiva) ou, nos animados, `shake`, pulo alto, olhos saltados, grito em CAIXA ALTA com `[shouting]`.
+- **Gags de família obrigatórias (escolha 2 ou 3 por episódio, varie):**
+  - Tia Zezé ameaça com o CHINELO e às vezes arremessa (`chinelo`, `chinelo_throw`, `bonk` + sfx `trip`). Bordões: "Ô LÁ EM CASA!", "JUNINHO!!!", "Vou contar até três!", "Na minha época...", "Tá achando que é hotel?".
+  - Juninho pede "só um pedacinho", rouba comida, finge desmaio, chora de novela ("Ninguém me ama nessa família!"), chama "TIAAAAA!".
+  - Comparação com parente: "Igualzinho a sua prima que casou!", "A vizinha faz pior!".
+  - Fofoca de família enquanto mexe a panela; segredo de receita de vó; "isso é receita de família, não conta pra ninguém!".
+  - No animado: Ovinho entra em pânico e quebra a casca, Dona Canela dá chilique de diva e expulsa todo mundo da cozinha,
+    Seu Pão rabugento briga com a idade, Leite Condensado chora em chafariz.
+- **Ritmo**: cada piada termina em reação física (queda, explosão, choro, dança) e efeito sonoro. Ninguém fica parado.
+- **Carinho no final**: a família sempre se abraça/dança na receita pronta (é engraçado, mas é família).
 
 ## Regras de humor (o usuário pediu para ser MUITO engraçado)
 - Misture as três coisas em todo episódio: **pastelão físico** (tombo, desmaio, espirro, algo voando),
