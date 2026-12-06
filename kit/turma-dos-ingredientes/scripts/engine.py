@@ -920,10 +920,23 @@ def load_episode(path):
     exec(compile(code, path, "exec"), globals())
     return [(n, SCENE_FUNCS[n], TIM[n]["T"]) for n in ORDER]
 
+def top_banner(ctx, t, text):
+    """Título enfático fixo no topo do vídeo (o episódio define TOP_BANNER = "TEXTO")."""
+    size = 76; font(ctx, size)
+    while ctx.text_extents(text).x_advance > 960 and size > 40: size -= 2; font(ctx, size)
+    w = ctx.text_extents(text).x_advance + 60
+    ctx.save(); ctx.translate(W / 2, 92); ctx.rotate(-0.02 + 0.012 * math.sin(t * 3))
+    sc = 1 + 0.025 * math.sin(t * 6); ctx.scale(sc, sc)
+    rrect(ctx, -w / 2 + 6, -58 + 10, w, 112, 30); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
+    rrect(ctx, -w / 2, -58, w, 112, 30); fill_stroke(ctx, hexc('ffd23f'), 7)
+    text_c(ctx, text, 0, size * 0.36, size, RED, outline=(1, 1, 1), ow=14)
+    ctx.restore()
+
 def frame(fn, t, T):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(surf)
     fn(ctx, t, T)
+    if globals().get("TOP_BANNER"): top_banner(ctx, t, TOP_BANNER)
     if t < 0.12:
         ctx.set_source_rgba(1, 1, 1, 1 - t / 0.12); ctx.paint()
     return surf
