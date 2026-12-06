@@ -1,0 +1,111 @@
+---
+name: turma-dos-ingredientes
+description: Produz e publica um episódio diário da série animada "Turma dos Ingredientes" (receita brasileira com ingredientes falantes, humor pastelão, vozes do ElevenLabs, vídeo vertical 1080x1920) e posta como YouTube Short. Use para "episódio do dia", "nova receita da Turma", ou o post diário automático.
+---
+
+# Turma dos Ingredientes: episódio diário
+
+Série de receitas em vídeo vertical em que os próprios ingredientes são personagens. Cada episódio é uma receita
+brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiza tudo: você só escreve o
+**episódio** (roteiro + cenas) e gera as vozes.
+
+Pastas: `scripts/` (motor, mixagem, ferramentas), `assets/` (música e efeitos prontos, já pagos), `episodes/`
+(`rabanada.py` é o episódio de referência completo, copie a estrutura dele).
+
+## Elenco fixo (não mude a aparência nem a voz)
+| Personagem | Função no motor | Voz ElevenLabs (voice_id) | Jeito |
+|---|---|---|---|
+| **Ovinho**, ovo medroso e desastrado | `draw_ovinho` | Jonas `IGmfzACCDHYu8YfQJuVi` | empolgado, apavora fácil, cai, desmaia, racha a casca, espirra. Bordões de susto. |
+| **Dona Canela**, pau de canela DIVA | `draw_canela` | Bianca `HReOQZPV9tH5iTEnSbGo` | se acha a estrela, sarcástica, "querido", "meu bem", tiara + boá rosa. Sempre fecha a piada. |
+| **Seu Pão**, pão francês velho e rabugento | `draw_pao`, `slice_face` (fatias de bigode) | Sergio Funny `RGbeQtiShYRDVCrd9b9w` | ranzinza, reclama da idade, vaidoso quando fica bonito. Convidado recorrente. |
+| **Leite Condensado**, lata melodramática | `draw_lata` | Nikolas `qFUlzR6oDn8rdvk5O5jr` | chora em chafariz por tudo, de tristeza e de alegria. Convidado recorrente. |
+
+Ovinho e Dona Canela aparecem em TODO episódio (apresentadores, no chão: `HOST_O`, `HOST_C`, `FLOOR`).
+Todo episódio tem **1 ou 2 ingredientes convidados** da receita do dia (ex.: Dona Batata, Seu Tomate, Pimenta
+Esquentadinha, Cenoura Vaidosa). Desenhe o convidado no arquivo do episódio, no mesmo estilo (contorno `INK` grosso de
+6 a 7 px, olhos `eye()`, boca `mouth()`, bochecha rosada, uma marca física engraçada) e escolha uma voz PT-BR com
+`creative_list_voices` (languages=["pt"], use_cases characters_animation). Anote no episódio o voice_id usado.
+
+## Formato obrigatório do episódio (pedido do usuário)
+A receita precisa ser **acompanhada na prática**:
+- **Cena de ingredientes:** a narração (`narr`) lê a lista e cada item aparece marcado no card enquanto é falado.
+- **Cada PASSO começa com a narração da Dona Canela** (falante `narr`, voz Bianca, legenda no balcão via `caption`),
+  explicando o passo com as quantidades ("Numa tigela, coloque 2 xícaras de leite e ½ lata de leite condensado…").
+- **Os ingredientes entram PULANDO no recipiente** (`hop()` em arco) **um por um, com contador grande**
+  (`counter(ctx, n, total, "OVOS", p)` → "2/3 OVOS"), sincronizados com a narração via `narr_progress(cena, t)`.
+  Mostre a ação real: xícara despejando, ovo rachando dentro da tigela, óleo na frigideira, fogo acendendo, mexer
+  com batedor, virar dos dois lados, escorrer no papel.
+- Depois da narração vêm as piadas do passo (2 a 3 falas).
+- **A última cena mostra a RECEITA PRONTA** (título "RECEITA PRONTA!" + prato montado e bonito) e a despedida.
+- Utensílios prontos no episódio de referência: `bowl_lvl` (tigela que enche), `cup` (xícara medidora numerada),
+  `tiny_egg` (ovo que racha), `whisk`, `bottle`, `flames`, `towel_plate`, `sugar_dish`, `counter`, `hop`, `stream`.
+  Copie as que precisar para o episódio novo.
+
+## Episódios REALISTAS (intercalados com os animados)
+Elenco realista fixo, sempre o mesmo (pessoas inventadas, geradas por IA, nunca gente famosa):
+| Personagem | Imagem de referência | Voz (voice_id) | Jeito |
+|---|---|---|---|
+| **Tia Zezé**, cozinheira brasileira escandalosa, ~55 anos, lenço vermelho, argolas douradas, avental vermelho de bolinha | `assets/cast/zeze.png` | Mariana `tZ2oxQJXfOrGrN7iKnta` | gargalhada alta, "Ô LÁ EM CASA!", "minha gente", grita "JUNINHO!". Também narra os passos (falante `narr`, legenda "TIA ZEZÉ"). |
+| **Juninho**, sobrinho guloso e atrapalhado, ~20 anos, cabelo cacheado, camiseta verde, gorro de Papai Noel | `assets/cast/juninho.png` | Zel `O4zHchxaTYyyLhoM3tNt` | belisca a comida, faz drama, "desmaia", reclama de esperar. |
+
+Receita de produção (custa ~12 mil créditos; ver regra de alternância no prompt diário):
+1. Vozes: 3 chamadas TTS (falas da Zezé, narração da Zezé, falas do Juninho), `generations_count: 1`.
+2. Fotos (fluxo do ElevenLabs, `generations_count: 1`, sempre defina `aspect_ratio`!):
+   - ingredientes da receita: `bytedance-seedream-5-lite`, 1:1, "isolated on a pure white seamless background";
+     recorte com o script do episódio de referência (alfa pela distância do branco; para itens brancos use máscara por limiar + preencher buracos).
+   - recipiente vazio no cenário (9:16) e o prato PRONTO (9:16), `bytedance-seedream-5-lite`.
+   - NÃO gere retratos novos: use `assets/cast/*.png` (consistência). Expressão diferente → edição com referência.
+   - Confira se nenhuma marca real aparece (embalagens!). Se aparecer, cubra com um rótulo genérico.
+3. 2 clipes falados da Tia Zezé (abertura e despedida) com `bytedance-omnihuman-v1.5` (720p): hospede o mp3 da fala
+   no repositório de vídeos (raw.githubusercontent) → `creative_attach_reference_file` → nó de imagem do retrato
+   (`creative_attach_reference_file` com o raw do retrato) → nó omnihuman ligado aos dois → `creative_run_flow_nodes`.
+   Extraia os quadros: `ffmpeg -i clip.mp4 -vf "fps=30,scale=1080:1914" -q:v 3 fr_z0/%04d.jpg`.
+4. Episódio: copie `episodes/salpicao_real.py` (tigela com geometria `BOWL`, ingredientes caindo com `drop_in`,
+   contador, Juninho tombando, relógio, receita pronta). Mídia na pasta apontada por `MEDIA`.
+   Ajuste `BOWL` olhando a foto do recipiente nova.
+
+## Regras de humor (o usuário pediu para ser MUITO engraçado)
+- Misture as três coisas em todo episódio: **pastelão físico** (tombo, desmaio, espirro, algo voando),
+  **trocadilho de comida** ("ficou CHOCADO", "pão de ONTEM", "Errou o feriado") e **drama exagerado** (choro, grito, diva).
+- Cada cena: 1 gag visual + 2 a 3 falas curtas (até ~12 palavras), terminando numa punchline. A Canela costuma fechar.
+- O ingrediente sofre o passo da receita (é cortado, batido, frito, ralado) e **reage** a isso. É o motor das piadas.
+- Comece pela piada nos 2 primeiros segundos. Final: "Segue o canal! Amanhã tem mais receita!" + tirada da Canela.
+- Humor para toda a família: nada de palavrão, nada ofensivo, nada de marca registrada nem personagem famoso.
+- A receita tem que ser correta e fácil: o card de ingredientes e o texto de cada PASSO são a receita de verdade.
+
+## Passo a passo
+1. **Créditos:** `account_get_usage`. Um episódio custa cerca de 2.000 a 2.500 créditos com 1 take por voz. Se
+   sobrar menos de 3.000, não gere: avise o usuário (link de assinatura do resultado) e pare.
+2. **Escolha a receita:** veja os vídeos já publicados no canal (pelo conector do YouTube/Metricool) para não
+   repetir. Prefira receitas da época (dez: ceia de Natal e Ano-Novo; depois, dia a dia brasileiro).
+3. **Escreva o episódio** em `episodes/<slug>.py` copiando a estrutura de `rabanada.py`:
+   `TITLE, ORDER, PAD, SCRIPT, GUEST_BUB`, uma função `s_<cena>(ctx, t, T)` por cena, `SCENE_FUNCS`, `sfx_events()`.
+   - Use `Ln(cena, i)` para sincronizar gags com as falas, `speaking(cena, t, quem)` para a boca mexer,
+     `header(ctx, t, "PASSO n", texto)`, `props_on(ctx)`/`ctx.restore()` para a área de objetos, `draw_dialogue` no fim.
+   - Objetos prontos: `bowl, pan, knife, slice_, bread_roll, steam, sparkle, star, powder`. Crie outros no episódio.
+   - Para ver rápido: `python3 scripts/build_timing.py EP.py -` (estima) e
+     `python3 scripts/engine.py EP.py still <cena> <segundo>` → abra o PNG e confira enquadramento e balões.
+4. **Vozes (ElevenLabs):** `creative_create_flow` (nome = título do episódio) e **uma** chamada
+   `creative_generate_speech` por falante (a narração `narr` é uma chamada separada com a voz da Canela) com `generations_count: 1`, `model_id: eleven_v4`, todas as falas
+   daquele personagem na ordem do roteiro, separadas por ` [long pause] `, com tags de emoção
+   (`[excited]`, `[sarcastic]`, `[sobbing]`, `[screaming]`, `[dizzy]`, `[sneezes]`, `[laughs]`...).
+   Nunca repita uma chamada para "tentar de novo": cada chamada cobra.
+   Depois `creative_get_generations` → `curl` do `preview_url` → `voz_<quem>.mp3`.
+5. **Separar e acelerar:**
+   `python3 scripts/split_lines.py voz_<quem>.mp3 <n_falas> raw/<quem>_` (falante `narr` → `raw/narr_`) e confira se as durações batem com o
+   tamanho de cada texto (uma fala curta com 6 s = split errado; aí regenere só aquela pessoa).
+   Depois `ffmpeg -i raw/X.wav -af atempo=1.08 falas/X.wav` para cada arquivo.
+6. **Render + mix:** numa pasta de trabalho vazia:
+   `bash scripts/make_episode.sh episodes/<slug>.py falas "<Titulo>.mp4"`
+   (timing pelas falas reais → música estendida sem emenda → 8 cenas em paralelo → mix -14 LUFS → mp4).
+   Efeitos disponíveis em `assets/`: pop, chop, sizzle, trip, faint, sparkle, plop, crack. Para um efeito novo, gere
+   com `creative_generate_in_flow` node_type `sfx` (`generations_count: 1`) e passe o caminho do mp3 em `sfx`.
+7. **Checagem:** extraia 6 frames nos momentos das gags (`ffmpeg -ss`) e olhe: personagens dentro da tela, balões
+   sem cortar texto, sem sobreposição feia. Duração: o formato prático fica entre 1min30 e 2min30. Precisa ficar ABAIXO de 3 min (limite do Shorts); se passar, corte piadas, não passos da receita.
+8. **Publicar no YouTube** (Short, vertical) pelo conector conectado (Metricool ou Zapier):
+   - Título: `<Receita> com a Turma dos Ingredientes 😂 #Shorts` (até 70 caracteres)
+   - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal: receita nova todo dia!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + uma da época (#natal)
+   - Marque o conteúdo como **alterado/sintético (IA)** se a plataforma pedir.
+   - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação diária por volta das **17h (Brasília)**.
+   - Publique como público, a menos que o usuário peça agendado ou não listado.
+9. **Relate ao usuário:** link do vídeo, receita do dia, créditos gastos e restantes. Envie também o mp4.

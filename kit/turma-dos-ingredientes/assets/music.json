@@ -1,0 +1,4 @@
+{"file": "music.mp3", "base": 50.04,
+ "phrase": {"at": 23.36, "len": 11.2},
+ "bar": {"at": 28.02, "len": 1.6},
+ "note": "Pontos de emenda sem costura encontrados por scripts/find_music_loop.py. 'at' = onde pular para trás; 'len' = quanto voltar."}
