@@ -1,0 +1,23 @@
+{
+  "title": "Pudim de leite",
+  "slug": "pudim-de-leite",
+  "_doc": "Um item em lines = uma fala da narração (mesma ordem da chamada de TTS). media = imagem 9:16 ou clipe .mp4 na PASTA_MIDIA. step = chip do passo (só quando muda). ing = [rótulo, palavra-gatilho, (contador opcional)]. gags: hearts | face(x,y,color,mood scared/happy) | burst(text 1-3 linhas) | clock(text) | snow(text) | badge(text) | comment(text), ancoradas em 'word'. Uma fala com 'Tcharam' ganha contagem 3-2-1 + confete sozinha. card = cartão final (itens com ~ ficam sem negrito). final_image = fundo do cartão.",
+  "lines": [
+    {"text": "Primeiro, a calda. Uma xícara de açúcar na panela em fogo baixinho até ficar douradinha. Hum, cheirinho de festa!",
+     "media": "v1.mp4", "step": "PASSO 1 · CALDA", "ing": [["1 xícara de açúcar", "xícara"]],
+     "gags": [{"kind": "hearts", "word": "cheirinho"}]},
+    {"text": "Espalha a calda na forma, devagarinho, como quem faz carinho.", "media": "c2.png", "step": "PASSO 2 · FORMA",
+     "gags": [{"kind": "hearts", "word": "carinho", "y": 1000}]},
+    {"text": "No liquidificador, uma lata de leite condensado e a mesma medida de leite.", "media": "v3.mp4", "step": "PASSO 3 · LIQUIDIFICADOR",
+     "ing": [["1 lata de leite condensado", "condensado"], ["1 lata de leite", "medida"]]},
+    {"text": "Agora, três ovos. Calma, ovinho, você vai virar pudim. É promoção!", "media": "v4.mp4", "step": "PASSO 4 · OVOS",
+     "ing": [["ovos", "três", 3]],
+     "gags": [{"kind": "face", "word": "calma", "x": 860, "y": 1500}, {"kind": "burst", "word": "promoção", "text": ["É", "PROMOÇÃO!", "3 por 1"]}]},
+    {"text": "Bate um minutinho, despeja na forma, cobre com papel alumínio e forno em banho maria por uma hora e meia.", "media": "c5.png",
+     "step": "PASSO 5 · BANHO-MARIA", "gags": [{"kind": "clock", "word": "hora", "text": "1h30"}]},
+    {"text": "Quatro horinhas na geladeira e a parte mais emocionante: desenformar! Prende a respiração. Tcharam!", "media": "v6.mp4",
+     "step": "PASSO 6 · DESENFORMAR", "gags": [{"kind": "snow", "word": "quatro", "text": "4h geladeira"}, {"kind": "comment", "word": "tcharam", "text": "PUDIM", "extra": 1.6}]}
+  ],
+  "card": ["1 xícara de açúcar (calda)", "1 lata de leite condensado", "1 lata de leite", "3 ovos", "~Banho-maria: 1h30", "~Geladeira: 4 horas"],
+  "final_image": "pronto.png"
+}
