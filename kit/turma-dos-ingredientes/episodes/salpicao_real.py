@@ -311,7 +311,7 @@ def s_end(ctx, t, T):
         title_tag(ctx, u, "RECEITA PRONTA!", 280, 110)
         q = back_out(clamp((u - 0.4) / 0.4))
         ctx.save(); ctx.translate(W / 2, 400); ctx.scale(q, q)
-        text_c(ctx, "Salpicão de Natal", 0, 0, 72, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
+        text_c(ctx, "Salpicão para sua festa", 0, 0, 64, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
         for i in range(8):
             a = 0.5 + 0.5 * math.sin(t * 6 + i * 1.3); ang = i / 8 * 2 * math.pi
             sparkle(ctx, 540 + 420 * math.cos(ang), 1150 + 380 * math.sin(ang), 26 * a + 8, a)

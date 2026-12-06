@@ -26,6 +26,12 @@ Esquentadinha, Cenoura Vaidosa). Desenhe o convidado no arquivo do episódio, no
 6 a 7 px, olhos `eye()`, boca `mouth()`, bochecha rosada, uma marca física engraçada) e escolha uma voz PT-BR com
 `creative_list_voices` (languages=["pt"], use_cases characters_animation). Anote no episódio o voice_id usado.
 
+## Linguagem (pedido do usuário — obrigatório)
+- **Nunca use a palavra "Natal"** (nem "natalino", "#natal", "ceia de Natal", "Feliz Natal") em falas, narração,
+  textos na tela, título, descrição, tags ou hashtags. No lugar use **"para sua festa"**
+  (ex.: título "Rabanada para sua festa 😂 #Shorts", tela "RECEITA PRONTA! Salpicão para sua festa").
+- Hashtags sugeridas: `#receitaparafesta #festa #receitas #receitasfaceis #humor #shorts`.
+
 ## Formato obrigatório do episódio (pedido do usuário)
 A receita precisa ser **acompanhada na prática**:
 - **Cena de ingredientes:** a narração (`narr`) lê a lista e cada item aparece marcado no card enquanto é falado.
@@ -54,7 +60,7 @@ Poses de braço: rest, hip, up, wave, talk, face, heart, front, fan, dance, mout
 | **Juninho** (gorro de Papai Noel, camiseta verde, pacote CROC!) | Zel `O4zHchxaTYyyLhoM3tNt` | guloso, dramático, sentimental, desmaia, chora, belisca tudo. |
 
 Cenário e comida são FOTOS realistas por IA (pasta `MEDIA`):
-- `tigela.png`: cozinha de Natal com tigela de vidro. Para receitas de tigela REUTILIZE `assets/set/cozinha_tigela.png`
+- `tigela.png`: cozinha decorada para as festas com tigela de vidro. Para receitas de tigela REUTILIZE `assets/set/cozinha_tigela.png`
   (a geometria `BOWL` do episódio de referência já bate com ela). Para outro recipiente (panela, forma, travessa) gere uma
   foto 9:16 nova com `bytedance-seedream-5-lite` e ajuste a geometria conferindo stills.
 - `cut_<ingrediente>.png`: um por ingrediente, `bytedance-seedream-5-lite` 1:1 "isolated on a pure white seamless
@@ -77,7 +83,7 @@ Rode o engine com `MEDIA=/caminho/da/midia`.
 1. **Créditos:** `account_get_usage`. Um episódio custa cerca de 2.000 a 2.500 créditos com 1 take por voz. Se
    sobrar menos de 3.000, não gere: avise o usuário (link de assinatura do resultado) e pare.
 2. **Escolha a receita:** veja os vídeos já publicados no canal (pelo conector do YouTube/Metricool) para não
-   repetir. Prefira receitas da época (dez: ceia de Natal e Ano-Novo; depois, dia a dia brasileiro).
+   repetir. Prefira receitas da época (dezembro: pratos de festa e de fim de ano; depois, dia a dia brasileiro).
 3. **Escreva o episódio** em `episodes/<slug>.py` copiando a estrutura de `rabanada.py`:
    `TITLE, ORDER, PAD, SCRIPT, GUEST_BUB`, uma função `s_<cena>(ctx, t, T)` por cena, `SCENE_FUNCS`, `sfx_events()`.
    - Use `Ln(cena, i)` para sincronizar gags com as falas, `speaking(cena, t, quem)` para a boca mexer,
@@ -104,7 +110,7 @@ Rode o engine com `MEDIA=/caminho/da/midia`.
    sem cortar texto, sem sobreposição feia. Duração: o formato prático fica entre 1min30 e 2min30. Precisa ficar ABAIXO de 3 min (limite do Shorts); se passar, corte piadas, não passos da receita.
 8. **Publicar no YouTube** (Short, vertical) pelo conector conectado (Metricool ou Zapier):
    - Título: `<Receita> com a Turma dos Ingredientes 😂 #Shorts` (até 70 caracteres)
-   - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal: receita nova todo dia!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + uma da época (#natal)
+   - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal: receita nova todo dia!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + `#receitaparafesta #festa`
    - Marque o conteúdo como **alterado/sintético (IA)** se a plataforma pedir.
    - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação diária por volta das **17h (Brasília)**.
    - Publique como público, a menos que o usuário peça agendado ou não listado.

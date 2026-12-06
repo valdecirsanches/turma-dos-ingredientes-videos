@@ -393,7 +393,7 @@ def s_end(ctx, t, T):
         cover(ctx, "pronto.png", 1.16 - 0.03 * clamp(u / 6), 0.5, 0.46); flash(ctx, t, ready, 0.25)
         title_tag(ctx, u, "RECEITA PRONTA!", 260, 104)
         q = back_out(clamp((u - 0.4) / 0.4))
-        ctx.save(); ctx.translate(W / 2, 380); ctx.scale(q, q); text_c(ctx, "Salpicão de Natal", 0, 0, 70, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
+        ctx.save(); ctx.translate(W / 2, 380); ctx.scale(q, q); text_c(ctx, "Salpicão para sua festa", 0, 0, 64, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
         for i in range(6):
             a = 0.5 + 0.5 * math.sin(t * 6 + i * 1.3); ang = i / 6 * 2 * math.pi
             sparkle(ctx, 540 + 430 * math.cos(ang), 900 + 300 * math.sin(ang), 24 * a + 8, a)

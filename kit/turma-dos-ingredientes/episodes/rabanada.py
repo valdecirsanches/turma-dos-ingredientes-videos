@@ -1,9 +1,9 @@
-"""EPISÓDIO DE REFERÊNCIA: Rabanada de Natal (formato prático).
+"""EPISÓDIO DE REFERÊNCIA: Rabanada para sua festa (formato prático).
 Formato: cada PASSO começa com a narração da Dona Canela ('narr', legenda embaixo) enquanto os ingredientes
 entram PULANDO no recipiente com contador (1/3, 2/3...); depois vêm as piadas; no fim, a receita pronta.
 Executado dentro de engine.py (tem acesso a todos os helpers de desenho)."""
 
-TITLE = "Rabanada de Natal"
+TITLE = "Rabanada para sua festa"
 ORDER = ["intro", "ingr", "cut", "milk", "eggs", "fry", "sugar", "end"]
 PAD = 0.6
 # (quem, texto, pausa antes). 'narr' = narração (voz da Dona Canela, take separado: arquivos narr_0..n).
@@ -50,7 +50,7 @@ def s_intro(ctx, t, T):
     p = back_out(clamp(t / 0.6))
     ctx.save(); ctx.translate(W / 2, 330); ctx.scale(p, p); ctx.rotate(-0.04)
     text_c(ctx, "RABANADA", 0, 0, 150, RED, outline=(1, 1, 1), ow=26)
-    text_c(ctx, "DE NATAL", 0, 150, 120, GREEN, outline=(1, 1, 1), ow=24)
+    text_c(ctx, "PARA SUA FESTA", 0, 140, 96, GREEN, outline=(1, 1, 1), ow=22)
     ctx.restore()
     for i, (sx, sy) in enumerate([(150, 260), (930, 300), (180, 600), (900, 610)]):
         a = 0.5 + 0.5 * math.sin(t * 5 + i * 2); sparkle(ctx, sx, sy, 30 * a + 10, a)
@@ -494,7 +494,7 @@ def s_end(ctx, t, T):
     ctx.save(); ctx.translate(W / 2, 330); ctx.scale(p, p); ctx.rotate(-0.04)
     text_c(ctx, "RECEITA PRONTA!", 0, 0, 104, RED, outline=(1, 1, 1), ow=24)
     q = back_out(clamp((t - 0.5) / 0.5))
-    ctx.scale(q, q); text_c(ctx, "Rabanada de Natal", 0, 110, 70, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
+    ctx.scale(q, q); text_c(ctx, "Rabanada para sua festa", 0, 110, 64, GREEN, outline=(1, 1, 1), ow=18); ctx.restore()
     s0 = Ln("end", 0)[0]
     props_on(ctx)
     ellipse(ctx, 540, 880, 300, 60); fill_stroke(ctx, (1, 1, 1), 6)
