@@ -19,7 +19,7 @@ brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiz
 **episódio** (roteiro + cenas) e gera as vozes.
 
 Pastas: `scripts/` (motor, mixagem, ferramentas), `assets/` (música e efeitos prontos, já pagos), `episodes/`
-(`rabanada.py` é o episódio de referência completo, copie a estrutura dele).
+(`frango_airfryer.py` é a referência mais nova — leve, airfryer, banner no topo; `rabanada.py` é o original).
 
 ## Elenco fixo (não mude a aparência nem a voz)
 | Personagem | Função no motor | Voz ElevenLabs (voice_id) | Jeito |
@@ -34,6 +34,17 @@ Todo episódio tem **1 ou 2 ingredientes convidados** da receita do dia (ex.: Do
 Esquentadinha, Cenoura Vaidosa). Desenhe o convidado no arquivo do episódio, no mesmo estilo (contorno `INK` grosso de
 6 a 7 px, olhos `eye()`, boca `mouth()`, bochecha rosada, uma marca física engraçada) e escolha uma voz PT-BR com
 `creative_list_voices` (languages=["pt"], use_cases characters_animation). Anote no episódio o voice_id usado.
+
+## Tipo de receita (pedido do usuário — obrigatório)
+- **Receitas LEVES, simples e mais saudáveis, de preferência na AIRFRYER.** Nada de fritura por imersão em óleo.
+  Bons exemplos: frango com legumes, legumes assados, batata-doce, peixe, omelete/frittata, bolinhos e quibes assados,
+  chips de legumes, sobremesas simples de fruta. Inspiração no estilo do canal "Receitas de Pai" (pratos fáceis de
+  família), mas sempre com texto, piadas, imagens e vozes nossos; nunca copie falas, títulos, vídeo ou marca deles.
+- Diga temperatura e tempo da airfryer (preaquecer, °C, minutos, chacoalhar na metade) no PASSO e no cartão.
+- Use `TOP_BANNER = "TÍTULO ENFÁTICO EM CAIXA ALTA!"` no episódio (fica fixo no topo, ex.: "FRANGO FIT NA AIRFRYER EM 20 MINUTOS!").
+- Convidados prontos: `draw_cenoura` (Dona Cenoura, vaidosa, rival da Canela, voz Lucinda `fs3nd19KF2GO2hLTzkBm`) e
+  `draw_brocolis` (Brócolis, "sou uma árvore", voz Zel `O4zHchxaTYyyLhoM3tNt`) em `episodes/frango_airfryer.py`, junto
+  com `airfryer()`, `chicken`, `carrot_slice`, `zucchini`, `floret`, `garlic`, `lemon_half`, `board`, `badge`. Copie de lá.
 
 ## Linguagem (pedido do usuário — obrigatório)
 - **Nunca use a palavra "Natal"** (nem "natalino", "#natal", "ceia de Natal", "Feliz Natal") em falas, narração,
