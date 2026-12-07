@@ -60,6 +60,10 @@ Esquentadinha, Cenoura Vaidosa). Desenhe o convidado no arquivo do episódio, no
   `draw_brocolis` (Brócolis, "sou uma árvore", voz Zel `O4zHchxaTYyyLhoM3tNt`) em `episodes/frango_airfryer.py`, junto
   com `airfryer()`, `chicken`, `carrot_slice`, `zucchini`, `floret`, `garlic`, `lemon_half`, `board`, `badge`. Copie de lá.
 
+## Canal (pedido do usuário)
+- O @ do canal é **@focusanimation1124**. Todo selo/@ que aparecer no vídeo ou na descrição é esse (nunca "@Chef Lia"
+  nem outro @ inventado). Chef Lia é só o nome da personagem.
+
 ## Linguagem (pedido do usuário — obrigatório)
 - **Nunca use a palavra "Natal"** (nem "natalino", "#natal", "ceia de Natal", "Feliz Natal") em falas, narração,
   textos na tela, título, descrição, tags ou hashtags. No lugar use **"para sua festa"**

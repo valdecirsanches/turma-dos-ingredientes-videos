@@ -168,10 +168,10 @@ def frame(t):
         a = max(0, math.sin(t * 2.2 + ph)) ** 3 * 0.8
         if a > 0.02: sparkle(ctx, x, y, r, a)
 
-    # selo @Chef Lia
+    # selo do canal
     if t < 59.25:
-        pill(ctx, 40, 110, "@Chef Lia", 40, PINK, center=False, s=1)
-        heart(ctx, 330, 104, 26 + 3 * math.sin(t * 5), (1, 1, 1))
+        _pw = pill(ctx, 40, 110, "@focusanimation1124", 38, PINK, center=False, s=1)
+        heart(ctx, 40 + _pw + 34, 104, 26 + 3 * math.sin(t * 5), (1, 1, 1))
     # chip do passo
     for (a, b, txt) in STEPS:
         if a <= t < b:
