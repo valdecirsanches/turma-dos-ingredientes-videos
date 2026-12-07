@@ -13,6 +13,19 @@ description: Produz e publica os episódios da série de receitas (Turma dos Ing
   - se foi `animado` (ou `bonecos`) → hoje é **Chef Lia** (seção "Chef Lia").
 - Os bonequinhos Tia Zezé/Juninho saíram do rodízio (só se o usuário pedir).
 - Nunca repita receita já listada no LOG.
+- **FILA (pedido do usuário: "vai guardando os vídeos")**: vídeos prontos e ainda não publicados ficam em
+  `episodios/fila/<formato>__<slug>.mp4` (formato = `animado`, `lia` ou `especial`). Antes de gerar qualquer coisa,
+  veja se há na fila um vídeo do formato de hoje: se houver, publique ESSE (custo zero), mova-o para
+  `episodios/AAAA-MM-DD-<slug>.mp4` e registre no LOG. Só gere episódio novo quando a fila daquele formato estiver vazia.
+- **ESPECIAL DA FAMÍLIA, 1x por semana** (pedido do usuário): se o LOG não tiver nenhum `especial` nos últimos 7 dias,
+  o post de hoje é o ESPECIAL (em vez do rodízio). Depois dele o rodízio Lia/Turma continua a partir do último formato
+  que não foi especial. Modelo: `episodes/especial_maca.py` (todo mundo junto: Ovinho, Canela, Cenoura, Brócolis,
+  Seu Pão, Leite Condensado e a CHEF LIA, que sai da TV e narra). Alegria total e descontração: todos dançando e
+  pulando o tempo todo, confete, abraços, ninguém parado. A Lia entra como recorte 3D (`assets/lia/lia_cut.png`) e
+  na TV/despedida usa os clipes prontos: extraia os quadros antes de renderizar
+  (`ffmpeg -i assets/lia/lia_ola.mp4 -vf fps=30,scale=540:960 MIDIA/ola/%03d.png`,
+  `ffmpeg -i assets/lia/lia_beijo.mp4 -vf fps=30,scale=1080:1920 MIDIA/beijo/%03d.png`, copie `lia_cut.png` para
+  MIDIA, e o áudio dos clipes vira `falas/liatv_0.wav` e `falas/liatv_1.wav`), rode com `MEDIA=MIDIA`.
 
 Série de receitas em vídeo vertical em que os próprios ingredientes são personagens. Cada episódio é uma receita
 brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiza tudo: você só escreve o
