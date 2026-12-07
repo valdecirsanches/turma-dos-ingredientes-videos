@@ -13,7 +13,7 @@ description: Produz e publica os episódios da série de receitas (Turma dos Ing
   - se foi `animado` (ou `bonecos`) → hoje é **Chef Lia** (seção "Chef Lia").
 - Os bonequinhos Tia Zezé/Juninho saíram do rodízio (só se o usuário pedir).
 - Nunca repita receita já listada no LOG.
-- **FILA (pedido do usuário: "vai guardando os vídeos")**: vídeos prontos e ainda não publicados ficam em
+- **FILA (pedido do usuário: "vai guardando os vídeos")**: vídeos prontos e APROVADOS pelo usuário ficam em (os que ele ainda não aprovou ficam em `episodios/aguardando-aprovacao/` e NUNCA são publicados pela automação)
   `episodios/fila/<formato>__<slug>.mp4` (formato = `animado`, `lia` ou `especial`). Antes de gerar qualquer coisa,
   veja se há na fila um vídeo do formato de hoje: se houver, publique ESSE (custo zero), mova-o para
   `episodios/AAAA-MM-DD-<slug>.mp4` e registre no LOG. Só gere episódio novo quando a fila daquele formato estiver vazia.
