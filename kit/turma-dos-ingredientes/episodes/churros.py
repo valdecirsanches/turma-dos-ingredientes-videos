@@ -40,7 +40,7 @@ SCRIPT = {
               ("leite", "Doce de leite é meu PRIMO! A família reunida!", 0.4),
               ("ovinho", "Não chora, Leite! Senão o churros fica molhado!", 0.3),
               ("leite", "É choro de ALEGRIA, gente!", 0.3)],
-    "end":   [("ovinho", "Segue o canal! Daqui a dois dias tem mais receita!", 0.8),
+    "end":   [("ovinho", "Segue o canal, que sempre temos receitas novas!", 0.8),
               ("canela", "E dá like na estrela aqui... e no churros também.", 0.2)],
 }
 

@@ -137,7 +137,8 @@ Pense numa família brasileira de verdade, exagerada até o limite. Em TODO epis
   **trocadilho de comida** ("ficou CHOCADO", "pão de ONTEM", "Errou o feriado") e **drama exagerado** (choro, grito, diva).
 - Cada cena: 1 gag visual + 2 a 3 falas curtas (até ~12 palavras), terminando numa punchline. A Canela costuma fechar.
 - O ingrediente sofre o passo da receita (é cortado, batido, frito, ralado) e **reage** a isso. É o motor das piadas.
-- Comece pela piada nos 2 primeiros segundos. Final: "Segue o canal! Amanhã tem mais receita!" + tirada da Canela.
+- Comece pela piada nos 2 primeiros segundos. Final: "Segue o canal, que sempre temos receitas novas!" + tirada da Canela.
+- **Nunca** diga "amanhã tem mais", "daqui a dois dias" ou qualquer frequência/data de postagem (pedido do usuário). A chamada é sempre: **"Segue o canal, que sempre temos receitas novas!"**
 - Humor para toda a família: nada de palavrão, nada ofensivo, nada de marca registrada nem personagem famoso.
 - A receita tem que ser correta e fácil: o card de ingredientes e o texto de cada PASSO são a receita de verdade.
 
@@ -173,7 +174,7 @@ Pense numa família brasileira de verdade, exagerada até o limite. Em TODO epis
    sem cortar texto, sem sobreposição feia. Duração: o formato prático fica entre 1min30 e 2min30. Precisa ficar ABAIXO de 3 min (limite do Shorts); se passar, corte piadas, não passos da receita.
 8. **Publicar no YouTube** (Short, vertical) pelo conector conectado (Metricool ou Zapier):
    - Título: `<Receita> para sua festa 😂 #Shorts` (Turma) ou `<Receita> para sua festa 🎀 Chef Lia #Shorts` (até 70 caracteres)
-   - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal: receita nova a cada 2 dias!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + `#receitaparafesta #festa`
+   - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal, que sempre temos receitas novas!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + `#receitaparafesta #festa`
    - Marque o conteúdo como **alterado/sintético (IA)** se a plataforma pedir.
    - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação a cada 2 dias, **17h (Brasília)**.
    - Publique como público, a menos que o usuário peça agendado ou não listado.

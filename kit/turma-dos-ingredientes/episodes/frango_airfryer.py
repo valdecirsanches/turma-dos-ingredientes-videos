@@ -38,7 +38,7 @@ SCRIPT = {
               ("ovinho", "TERREMOTO! Segura que vai chacoalhar!", 0.3)],
     "end":   [("cenoura", "Bronzeada e LEVE. Eu sou a estrela!", 1.0),
               ("canela", "Empate, querida. Duas estrelas!", 0.3),
-              ("ovinho", "Segue o canal! Daqui a dois dias tem mais receita!", 0.3)],
+              ("ovinho", "Segue o canal, que sempre temos receitas novas!", 0.3)],
 }
 ORANGE = hexc('f28a1e') if "hexc" in globals() else (0.95, 0.54, 0.12)
 GUEST_COL = {"pao": (1, 0.94, 0.83), "leite": (0.89, 0.94, 1), "cenoura": (1, 0.9, 0.78), "brocolis": (0.86, 0.97, 0.85)}

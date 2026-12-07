@@ -22,7 +22,7 @@ SCRIPT = {
     "p3":    [("narr", "Acerte o sal, jogue a salsinha e leve pra geladeira por 1 hora.", 0.5),
               ("juninho", "Uma HORA?! Eu não aguento nem um minuto!", 0.8)],
     "end":   [("narr", "Na hora de servir, cubra com batata palha. Prontinho!", 0.5),
-              ("zeze", "Salpicão da Tia Zezé! Segue o canal que amanhã tem mais!", 1.6),
+              ("zeze", "Salpicão da Tia Zezé! Segue o canal, que sempre temos receitas novas!", 1.6),
               ("juninho", "E sobra batata palha pra mim, né?", 0.3)],
 }
 NARRATOR = "zeze"

@@ -37,7 +37,7 @@ SCRIPT = {
               ("ovinho", "ATCHIM! Virei ovo de Páscoa!", 1.0),
               ("canela", "Errou o feriado, querido.", 0.3)],
     "end":   [("pao", "Eu era pão velho... agora sou SOBREMESA!", 1.0),
-              ("ovinho", "Segue o canal! Amanhã tem mais receita!", 0.2),
+              ("ovinho", "Segue o canal, que sempre temos receitas novas!", 0.2),
               ("canela", "E dá like na estrela aqui, tá?", 0.2)],
 }
 
