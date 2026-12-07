@@ -20,12 +20,13 @@ description: Produz e publica os episódios da série de receitas (Turma dos Ing
 - **ESPECIAL DA FAMÍLIA, 1x por semana** (pedido do usuário): se o LOG não tiver nenhum `especial` nos últimos 7 dias,
   o post de hoje é o ESPECIAL (em vez do rodízio). Depois dele o rodízio Lia/Turma continua a partir do último formato
   que não foi especial. Modelo: `episodes/especial_maca.py` (todo mundo junto: Ovinho, Canela, Cenoura, Brócolis,
-  Seu Pão, Leite Condensado e a CHEF LIA, que sai da TV e narra). Alegria total e descontração: todos dançando e
-  pulando o tempo todo, confete, abraços, ninguém parado. A Lia entra como recorte 3D (`assets/lia/lia_cut.png`) e
-  na TV/despedida usa os clipes prontos: extraia os quadros antes de renderizar
-  (`ffmpeg -i assets/lia/lia_ola.mp4 -vf fps=30,scale=540:960 MIDIA/ola/%03d.png`,
-  `ffmpeg -i assets/lia/lia_beijo.mp4 -vf fps=30,scale=1080:1920 MIDIA/beijo/%03d.png`, copie `lia_cut.png` para
-  MIDIA, e o áudio dos clipes vira `falas/liatv_0.wav` e `falas/liatv_1.wav`), rode com `MEDIA=MIDIA`.
+  Seu Pão, Leite Condensado e a CHEF LIA, que sai da TV e narra). TODOS ATRÁS/EM CIMA DE UMA MESA cozinhando
+  (`table()`, palco ampliado com `stage_begin/stage_end`). A Lia é a versão 2D animada (`draw_doll(ctx, LIA, ...)` em
+  dolls.py): boca sincronizada com a voz, braços fazendo cada passo (mão vai até o item com `targetR/targetL`, segura
+  pote com `hold=`), trança balançando, abraço, dança e beijinho. Alegria total e descontração: todos dançando e
+  pulando o tempo todo, confete, abraços, ninguém parado. O áudio da TV vem dos clipes prontos:
+  `falas/liatv_0.wav` (de assets/lia/lia_ola.mp4) e `falas/liatv_1.wav` (de assets/lia/lia_beijo.mp4). Custo: só as vozes.
+  (Lia 3D com boca real custa ~500 créditos por segundo — só se o usuário pedir e houver créditos.)
 
 Série de receitas em vídeo vertical em que os próprios ingredientes são personagens. Cada episódio é uma receita
 brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiza tudo: você só escreve o

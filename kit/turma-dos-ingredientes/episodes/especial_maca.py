@@ -1,7 +1,8 @@
 """ESPECIAL DA FAMÍLIA (1x por semana): TODO MUNDO junto, inclusive a CHEF LIA (recorte 3D que sai da TV).
 Receita leve na airfryer: maçã assada com mel, canela e aveia. Narração da Lia (voz Keren).
-Mídia (MEDIA=pasta): lia_cut.png (recorte sem fundo, 460 px de largura), ola/NNN.png (frames do lia_ola.mp4 540x960),
-beijo/NNN.png (frames do lia_beijo.mp4 1080x1920). Áudio da TV: falas/liatv_0.wav (ola) e liatv_1.wav (beijo)."""
+A Lia aqui é a versão 2D animada (dolls.py, LIA): boca sincronizada com a voz, braços cozinhando, trança balançando.
+Todos atrás/em cima de uma MESA: a Lia atrás, os ingredientes-personagens em cima do tampo.
+Áudio da TV: falas/liatv_0.wav ("Oi, docinho! Eu sou a Lia!") e liatv_1.wav ("Com carinho... beijinho!"), tirados de assets/lia/."""
 
 import random, math, os
 if "draw_bg" in globals():
@@ -45,18 +46,6 @@ SCRIPT = {
               ("ovinho", "Segue o canal, que sempre temos receitas novas!", 0.3),
               ("liatv", "Com carinho... beijinho!", 0.3)],
 }
-
-# palco: todo mundo no chão, a Lia no meio
-X_OV, X_BR, X_LIA, X_CE, X_CA = 140, 335, 545, 765, 950
-BUB_Y = 960
-if "BUB" in globals():
-    BUB["ovinho"] = dict(c=(320, BUB_Y), tail=(X_OV + 30, 1160), col=(1, 1, 1))
-    BUB["canela"] = dict(c=(760, BUB_Y), tail=(X_CA - 20, 1150), col=hexc('ffe3f1'))
-    GUEST_COL.update({"lia": (1, 0.9, 0.96), "liatv": (1, 0.9, 0.96), "pao": (1, 0.94, 0.83), "leite": (0.89, 0.94, 1)})
-_gb = {"lia": ((545, BUB_Y), (X_LIA, 1080)), "liatv": ((545, 1180), (545, 1000)), "brocolis": ((420, BUB_Y), (X_BR, 1220)),
-       "cenoura": ((680, BUB_Y), (X_CE, 1150)), "pao": ((420, BUB_Y), (300, 1200)), "leite": ((640, BUB_Y), (700, 1260))}
-GUEST_BUB = {s: dict(_gb) for s in ORDER}
-GUEST_BUB["intro"]["liatv"] = ((545, 1180), (545, 1000))
 
 # ---------------------------------------------------------------- desenhos
 def apple(ctx, x, y, s=1.0, t=0.0, face=None, talk=False, seed=0):
@@ -109,43 +98,6 @@ def yogurt(ctx, x, y, s=1.0):
     ctx.move_to(-40, -50); ctx.line_to(40, -50); ctx.line_to(32, 40); ctx.line_to(-32, 40); ctx.close_path(); fill_stroke(ctx, (1, 1, 1), 5)
     text_c(ctx, "IOGURTE", 0, 4, 18, BLUE); ctx.restore()
 
-def lia(ctx, x, yb, t, scene, s=0.82, pop=1.0, lean=0.0):
-    """Chef Lia (recorte 3D). Fala = quica e balança; sempre dançando de leve."""
-    im = img("lia_cut.png")
-    if im is None or pop <= 0: return
-    talk = speaking(scene, t, "lia")
-    w, h = im.get_width(), im.get_height()
-    bounce = abs(math.sin(t * 9)) * 14 if talk else abs(math.sin(t * 3.2)) * 8
-    tilt = (math.sin(t * 6) * 0.05 if talk else math.sin(t * 2.2) * 0.035) + lean
-    sq = 1 + (0.025 * math.sin(t * 18) if talk else 0)
-    sc = s * back_out(clamp(pop))
-    ctx.save(); ctx.translate(x, yb - bounce); ctx.rotate(tilt); ctx.scale(sc, sc * sq)
-    ctx.set_source_surface(im, -w / 2, -h); ctx.paint(); ctx.restore()
-    if talk:
-        for k in range(3):
-            ph = (t * 1.4 + k / 3) % 1
-            star(ctx, x + 150 + math.sin(k * 2 + t * 3) * 30, yb - h * sc + 40 - ph * 160, 13 * (1 - ph) + 4, hexc('ff7fb6'))
-
-def tv(ctx, t, frame_idx=None, on=1.0, label=None, x=540, y=600, w=360, h=560):
-    ctx.save(); ctx.translate(x, y)
-    rrect(ctx, -w / 2 - 26, -h / 2 - 26, w + 52, h + 52, 34); fill_stroke(ctx, hexc('ff7fb6'), 7)
-    rrect(ctx, -w / 2, -h / 2, w, h, 18); ctx.set_source_rgb(*hexc('1b1b24')); ctx.fill()
-    if frame_idx is not None:
-        im = img(f"ola/{frame_idx:03d}.png")
-        if im:
-            ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, 18); ctx.clip()
-            sc = max(w / im.get_width(), h / im.get_height()); ctx.scale(sc, sc)
-            ctx.set_source_surface(im, -im.get_width() / 2, -im.get_height() / 2); ctx.paint(); ctx.restore()
-    elif label:
-        rnd = random.Random(int(t * 20))
-        for _ in range(60):
-            ctx.rectangle(rnd.uniform(-w / 2, w / 2 - 8), rnd.uniform(-h / 2, h / 2 - 4), 8, 4); ctx.set_source_rgba(1, 1, 1, rnd.uniform(0.1, 0.4)); ctx.fill()
-        text_c(ctx, label, 0, 10, 44, hexc('ffd23f'), outline=INK, ow=8)
-    for k in (-1, 1):   # anteninhas
-        ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.move_to(k * 40, -h / 2 - 26); ctx.line_to(k * 110, -h / 2 - 110); ctx.stroke()
-        ctx.arc(k * 110, -h / 2 - 110, 12, 0, 2 * math.pi); fill_stroke(ctx, hexc('ffd23f'), 4)
-    ctx.restore()
-
 CONF = [(random.Random(i).uniform(-1, 1), random.Random(i + 99).uniform(-1.4, -0.4), i) for i in range(80)]
 def confetti(ctx, t, t0, x=540, y=900, life=3.0):
     if not (t0 <= t < t0 + life): return
@@ -157,66 +109,148 @@ def confetti(ctx, t, t0, x=540, y=900, life=3.0):
             ctx.save(); ctx.translate(px, py); ctx.rotate(u * 9 + i); ctx.rectangle(-11, -6, 22, 12)
             c = cols[i % len(cols)]; ctx.set_source_rgba(*c, max(0, 1 - u / life)); ctx.fill(); ctx.restore()
 
-def party(ctx, t, scene, energy=1.0, lia_pop=1.0, lia_lean=0.0, extra=None):
-    """todo mundo no chão, sempre se mexendo (alegria total)"""
+# ---------------------------------------------------------------- palco: MESA
+TABLE_Y = 1400
+ZOOM = 1.25   # o palco (mesa + personagens) é desenhado ampliado em volta do tampo da mesa
+X_OV, X_BR, X_LIA, X_CE, X_CA = 200, 345, 540, 745, 890
+LIA_FEET = TABLE_Y + 115; LIA_S = 1.22
+BUB_Y = 610
+_LATER = []
+def later(fn, *a, **k): _LATER.append((fn, a, k))
+def stage_begin(ctx):
+    ctx.save(); ctx.translate(540, TABLE_Y); ctx.scale(ZOOM, ZOOM); ctx.translate(-540, -TABLE_Y)
+def stage_end(ctx):
+    ctx.restore()
+    while _LATER:
+        fn, a, k = _LATER.pop(0); fn(*a, **k)
+def SX(x): return 540 + (x - 540) * ZOOM
+def SY(y): return TABLE_Y + (y - TABLE_Y) * ZOOM
+if "BUB" in globals():
+    BUB["ovinho"] = dict(c=(290, BUB_Y), tail=(SX(X_OV), 900), col=(1, 1, 1))
+    BUB["canela"] = dict(c=(790, BUB_Y), tail=(SX(X_CA), 870), col=hexc('ffe3f1'))
+    GUEST_COL.update({"lia": (1, 0.9, 0.96), "liatv": (1, 0.9, 0.96), "pao": (1, 0.94, 0.83), "leite": (0.89, 0.94, 1)})
+_gb = {"lia": ((540, BUB_Y - 30), (600, 720)), "liatv": ((540, BUB_Y - 30), (600, 720)), "brocolis": ((360, BUB_Y), (SX(X_BR), 1060)),
+       "cenoura": ((740, BUB_Y), (SX(X_CE), 1000)), "pao": ((360, BUB_Y), (SX(250), 1150)), "leite": ((700, BUB_Y), (SX(640), 1150))}
+GUEST_BUB = {s: dict(_gb) for s in ORDER}
+
+def table(ctx, t):
+    # tampo de madeira + toalha xadrez rosa
+    rrect(ctx, -20, TABLE_Y - 22, W + 40, 64, 18); fill_stroke(ctx, hexc('c98a4e'), 7)
+    ctx.rectangle(0, TABLE_Y + 40, W, H - TABLE_Y - 40); ctx.set_source_rgb(*hexc('ffd6e6')); ctx.fill()
+    ctx.set_source_rgba(*hexc('ff8fbd'), 0.45)
+    for k in range(0, W, 70): ctx.rectangle(k, TABLE_Y + 40, 35, H); ctx.fill()
+    for k in range(TABLE_Y + 40, H, 70): ctx.rectangle(0, k, W, 35); ctx.fill()
+    for k in range(16):   # babado
+        ctx.new_path(); ctx.arc(k * 70 + 35, TABLE_Y + 40, 35, 0, math.pi); ctx.set_source_rgb(*hexc('ff8fbd')); ctx.fill()
+
+def lia_talking(scene, t):
+    return speaking(scene, t, "lia") or speaking(scene, t, "liatv")
+
+def lia2d(ctx, scene, t, x=X_LIA, feet=LIA_FEET, s=LIA_S, mood=None, armL="talk", armR="talk", targetL=None, targetR=None,
+          jump=0.0, hold=None, lean=0.0):
+    tk = lia_talking(scene, t)
+    m = mood or ("happy" if tk else "happy")
+    if not tk and armL == "talk": armL = "rest"
+    if not tk and armR == "talk": armR = "rest"
+    return draw_doll(ctx, LIA, x, feet, t, s=s, mood=m, talk=tk, armL=armL, armR=armR, targetL=targetL, targetR=targetR,
+                     jump=jump, hold=hold, lean=lean, seed=0.3)
+
+def crew(ctx, t, scene, energy=1.0, ov=None, ca=None, ce=None, br=None):
+    """ingredientes em cima da mesa, sempre dançando (alegria total)"""
     e = energy
     def sp(w): return speaking(scene, t, w)
-    draw_brocolis(ctx, X_BR, FLOOR + 10, t, 0.58, 'proud' if sp("brocolis") else 'happy', talk=sp("brocolis"),
-                  jump=abs(math.sin(t * 5 + 1)) * 28 * e, rot=math.sin(t * 5) * 0.06 * e)
-    lia(ctx, X_LIA, FLOOR + 90, t, scene, pop=lia_pop, lean=lia_lean)
-    draw_cenoura(ctx, X_CE, FLOOR + 10, t, 0.62, 'smug' if sp("cenoura") else 'diva', talk=sp("cenoura"),
-                 jump=abs(math.sin(t * 5 + 2)) * 26 * e, rot=math.sin(t * 5 + 2) * 0.06 * e, **(extra or {}).get("cenoura", {}))
-    o = dict(mood='happy', jump=abs(math.sin(t * 5)) * 34 * e, wave_arm=True); o.update((extra or {}).get("ovinho", {}))
-    draw_ovinho(ctx, X_OV, FLOOR, t, talk=sp("ovinho"), **o)
-    c = dict(mood='laugh' if sp("canela") else 'diva', pose='hip', jump=abs(math.sin(t * 5 + 3)) * 24 * e); c.update((extra or {}).get("canela", {}))
-    draw_canela(ctx, X_CA, FLOOR, t, talk=sp("canela"), **c)
+    b = dict(mood='proud' if sp("brocolis") else 'happy', jump=abs(math.sin(t * 5 + 1)) * 28 * e, rot=math.sin(t * 5) * 0.07 * e); b.update(br or {})
+    x_br = b.pop("x", X_BR); y_br = b.pop("y", TABLE_Y + 6)
+    draw_brocolis(ctx, x_br, y_br, t, 0.5, talk=sp("brocolis"), **b)
+    c = dict(jump=abs(math.sin(t * 5 + 2)) * 26 * e, rot=math.sin(t * 5 + 2) * 0.07 * e); c.update(ce or {})
+    draw_cenoura(ctx, X_CE, TABLE_Y + 6, t, 0.55, c.pop("mood", 'smug' if sp("cenoura") else 'diva'), talk=sp("cenoura"), **c)
+    o = dict(mood='happy', jump=abs(math.sin(t * 5)) * 34 * e, wave_arm=True); o.update(ov or {})
+    draw_ovinho(ctx, X_OV, TABLE_Y + 2, t, talk=sp("ovinho"), **o)
+    k = dict(mood='laugh' if sp("canela") else 'diva', pose='hip', jump=abs(math.sin(t * 5 + 3)) * 24 * e); k.update(ca or {})
+    draw_canela(ctx, X_CA, TABLE_Y + 2, t, talk=sp("canela"), **k)
+
+def hearts_up(ctx, t, x, y, n=5, spread=70):
+    for k in range(n):
+        ph = (t * 1.2 + k / n) % 1
+        star(ctx, x + math.sin(k * 2 + t) * spread, y - ph * 220, 18 * (1 - ph) + 5, hexc('ff7fb6'))
 
 # ================================================================ cenas
 def s_intro(ctx, t, T):
     draw_bg(ctx, t)
     tv0, tvd, tv1 = Ln("intro", 0); s1, d1, e1 = Ln("intro", 1); s2 = Ln("intro", 2)[0]; s3 = Ln("intro", 3)[0]
-    s4, d4, e4 = Ln("intro", 4); s5 = Ln("intro", 5)[0]; s6, d6, e6 = Ln("intro", 6)
+    s4, d4, e4 = Ln("intro", 4); s5, d5, e5 = Ln("intro", 5); s6, d6, e6 = Ln("intro", 6)
     jump_out = tv1 + 0.1
+    # TV na parede: a Lia aparece dentro dela falando e acenando
+    tx, ty, tw, th = 540, 620, 380, 420
+    ctx.save(); ctx.translate(tx, ty)
+    rrect(ctx, -tw / 2 - 26, -th / 2 - 26, tw + 52, th + 52, 34); fill_stroke(ctx, hexc('ff7fb6'), 7)
+    rrect(ctx, -tw / 2, -th / 2, tw, th, 18); ctx.set_source_rgb(*hexc('fff0f6') if t < jump_out else hexc('1b1b24')); ctx.fill()
+    for k in (-1, 1):
+        ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.move_to(k * 40, -th / 2 - 26); ctx.line_to(k * 110, -th / 2 - 110); ctx.stroke()
+        ctx.arc(k * 110, -th / 2 - 110, 12, 0, 2 * math.pi); fill_stroke(ctx, hexc('ffd23f'), 4)
+    ctx.restore()
     if t < jump_out:
-        fi = int(clamp((t - tv0) / tvd) * 64) + 1 if t >= tv0 else 1
-        tv(ctx, t, frame_idx=min(65, fi))
-        if t < tv0:
-            q = back_out(clamp(t / 0.5)); text_c(ctx, "AO VIVO!", 540, 300 + 0 * q, 60, RED, outline=(1, 1, 1), ow=14)
+        ctx.save(); rrect(ctx, tx - tw / 2, ty - th / 2, tw, th, 18); ctx.clip()
+        lia2d(ctx, "intro", t, x=tx, feet=ty + th / 2 + 330, s=0.95, armL="wave", armR="talk")
+        ctx.restore()
+        if t < tv0 + 0.4: text_c(ctx, "AO VIVO!", tx, ty - th / 2 - 50, 56, RED, outline=(1, 1, 1), ow=12)
     else:
-        tv(ctx, t, label="ESPECIAL!")
-    # flash quando a Lia pula da TV
-    if jump_out <= t < jump_out + 0.35:
-        ctx.set_source_rgba(1, 1, 1, 1 - (t - jump_out) / 0.35); ctx.paint()
-    confetti(ctx, t, jump_out, 540, 700, 3.2)
-    lp = clamp((t - jump_out) / 0.45) if t > jump_out else 0
+        text_c(ctx, "ESPECIAL!", tx, ty + 14, 54, hexc('ffd23f'), outline=INK, ow=8)
+    if jump_out <= t < jump_out + 0.3:
+        ctx.set_source_rgba(1, 1, 1, 1 - (t - jump_out) / 0.3); ctx.paint()
+    stage_begin(ctx)
+    # a Lia pula da TV para trás da mesa
+    jp = clamp((t - jump_out) / 0.7) if t > jump_out else 0
     joy = t > s6 - 0.1
-    party(ctx, t, "intro", energy=0.4 if t < s1 else (1.6 if joy else 1.0), lia_pop=lp,
-          extra={"ovinho": dict(mood='shock' if s4 < t < s6 else 'happy', sweat=s4 < t < e4 + 1, shake=1 if s4 < t < e4 else 0,
-                               jump=(abs(math.sin(t * 10)) * 110 if joy else abs(math.sin(t * 5)) * 30)),
-                 "canela": dict(spin=clamp(1 - (t - s3) / 0.6) if t > s3 else 0)})
-    if joy:   # Ovinho explode de alegria
+    if jp > 0:
+        x, y = hop(jp, (tx, TABLE_Y + (ty + 330 - TABLE_Y) / ZOOM), (X_LIA, LIA_FEET), 200)
+        sc = lerp(0.95, LIA_S, jp)
+        if s4 < t < e4 + 0.3: aL, aR, md = "face", "face", "laugh"
+        elif s5 < t < e5 + 0.5: aL, aR, md = "heart", "heart", "happy"
+        elif joy: aL, aR, md = "dance", "dance", "laugh"
+        else: aL, aR, md = "wave", "talk", None
+        lia2d(ctx, "intro", t, x=x, feet=y, s=sc, armL=aL, armR=aR, mood=md, jump=abs(math.sin(t * 6)) * 20 if joy else 0)
+    table(ctx, t)
+    confetti(ctx, t, jump_out, 540, 800, 3.2)
+    crew(ctx, t, "intro", energy=0.4 if t < s1 else (1.7 if joy else 1.0),
+         ov=dict(mood='shock' if s4 < t < s6 else 'happy', sweat=s4 < t < e4 + 1, shake=1 if s4 < t < e4 else 0,
+                 jump=(abs(math.sin(t * 10)) * 120 if joy else abs(math.sin(t * 5)) * 30)),
+         ca=dict(spin=clamp(1 - (t - s3) / 0.6) if t > s3 else 0))
+    if joy:
         q = back_out(clamp((t - s6) / 0.3))
-        ctx.save(); ctx.translate(X_OV + 120, 1150); ctx.scale(q, q); ctx.rotate(-0.1)
-        text_c(ctx, "SEM OVO!!!", 0, 0, 74, hexc('ffd23f'), outline=RED, ow=12); ctx.restore()
+        ctx.save(); ctx.translate(X_OV + 150, 1080); ctx.scale(q, q); ctx.rotate(-0.1)
+        text_c(ctx, "SEM OVO!!!", 0, 0, 70, hexc('ffd23f'), outline=RED, ow=12); ctx.restore()
         confetti(ctx, t, s6 + 0.2, X_OV + 60, 1200, 2.5)
+    stage_end(ctx)
     draw_dialogue(ctx, "intro", t)
 
 INGR = ["2 maçãs", "1 colher (sopa) de mel", "Canela em pó", "2 colheres (sopa) de aveia", "Iogurte natural para servir"]
+ITEMS_X = [400, 470, 540, 610, 680]
+
+def table_item(ctx, i, x, y, s, t):
+    if i == 0: apple(ctx, x, y - 50 * s, 0.6 * s, t, 'happy', seed=1)
+    elif i == 1: honey_jar(ctx, x, y - 60 * s, 0) if s > 0 else None
+    elif i == 2:
+        ctx.save(); ctx.translate(x, y - 50); rrect(ctx, -22, -50, 44, 100, 10); fill_stroke(ctx, hexc('9a5326'), 5); ctx.restore()
+    elif i == 3: oat_bag(ctx, x, y - 70, 0)
+    else: yogurt(ctx, x, y - 40, 1.0)
 
 def s_ingr(ctx, t, T):
     draw_bg(ctx, t)
     p = ease_out(t / 0.45)
     np_ = narr_progress("ingr", t)
     ctx.save(); ctx.translate(0, (1 - p) * -900)
-    rrect(ctx, 70, 180, W - 140, 640, 40); fill_stroke(ctx, (1, 1, 1), 7)
+    rrect(ctx, 70, 180, W - 140, 500, 40); fill_stroke(ctx, (1, 1, 1), 7)
     font(ctx, 40); pw = ctx.text_extents("INGREDIENTES").x_advance + 70
     rrect(ctx, W / 2 - pw / 2, 150, pw, 70, 35); fill_stroke(ctx, RED, 6)
     text_c(ctx, "INGREDIENTES", W / 2, 200, 40, (1, 1, 1))
+    shown = []
     for i, item in enumerate(INGR):
         ti = i / len(INGR) * 0.9
         q = back_out(clamp((np_ - ti) / 0.05)) if t > Ln("ingr", 0)[0] else 0
         if q <= 0: continue
-        y = 320 + i * 105
+        shown.append((i, ti))
+        y = 290 + i * 86
         if ti <= np_ < ti + 0.9 / len(INGR):
             ctx.set_source_rgba(*hexc('ffd84d'), 0.6); rrect(ctx, 110, y - 58, W - 220, 80, 20); ctx.fill()
         ctx.save(); ctx.translate(140, y - 16); ctx.scale(q, q)
@@ -224,14 +258,23 @@ def s_ingr(ctx, t, T):
         ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.move_to(-12, 0); ctx.line_to(-3, 10); ctx.line_to(14, -10); ctx.stroke()
         ctx.restore()
         font(ctx, 46); ctx.set_source_rgba(*INK, clamp(q)); ctx.move_to(190, y); ctx.show_text(item)
-        if i == 0: apple(ctx, 860, y - 20, 0.4 * q, t, 'happy', seed=1)
     ctx.restore()
     s1, d1, e1 = Ln("ingr", 1); s2 = Ln("ingr", 2)[0]
-    pp = back_out(clamp((t - (s1 - 0.5)) / 0.4)) if t > s1 - 0.5 else 0
-    party(ctx, t, "ingr", energy=0.8, extra={"cenoura": dict(shake=0)})
-    if pp > 0:   # Seu Pão rabugento aparece na frente, depois sai rolando
-        out = ease_in_out((t - s2 - 1.2) / 0.7) if t > s2 + 1.2 else 0
-        draw_pao(ctx, lerp(250, -300, out), 1300, t, 0.75 * pp, 'grumpy' if t < s2 else 'shock', talk=speaking("ingr", t, "pao"), rot=out * 3)
+    # a Lia vai colocando cada ingrediente na mesa (a mão vai até o item)
+    cur = shown[-1][0] if shown and np_ < 0.97 else None
+    tgtR = (ITEMS_X[cur] + 20, TABLE_Y - 40) if cur is not None else None
+    stage_begin(ctx)
+    lia2d(ctx, "ingr", t, armL="talk", armR="talk" if tgtR is None else "rest", targetR=tgtR)
+    table(ctx, t)
+    for i, ti in shown:
+        q = back_out(clamp((np_ - ti) / 0.08))
+        table_item(ctx, i, ITEMS_X[i], TABLE_Y - (1 - q) * 120, 1.0, t)
+    crew(ctx, t, "ingr", energy=0.9, ce=dict(mood='smug' if t > s2 else 'diva'))
+    if t > s1 - 0.5:   # Seu Pão rabugento sobe na mesa e depois sai rolando
+        pp = back_out(clamp((t - (s1 - 0.5)) / 0.4))
+        out = ease_in_out((t - s2 - 1.3) / 0.7) if t > s2 + 1.3 else 0
+        draw_pao(ctx, lerp(250, -300, out), TABLE_Y - 40, t, 0.7 * pp, 'grumpy' if t < s2 else 'shock', talk=speaking("ingr", t, "pao"), rot=out * 3)
+    stage_end(ctx)
     draw_dialogue(ctx, "ingr", t)
 
 def s_cut(ctx, t, T):
@@ -241,26 +284,38 @@ def s_cut(ctx, t, T):
     np_ = narr_progress("cut", t)
     cut = [clamp((np_ - 0.05 - k * 0.2) / 0.15) for k in range(2)]
     scoop = [clamp((np_ - 0.5 - k * 0.1) / 0.1) for k in range(4)]
-    tray(ctx, 540, 820)
+    # mão direita da Lia segura a faca e corta; depois a colherzinha
+    act = next((k for k in range(2) if 0 < cut[k] < 1), None)
+    sc_ = next((i for i in range(4) if 0 < scoop[i] < 1), None)
+    if act is not None:
+        kx = 430 + act * 200; tgtR = (kx + 20, TABLE_Y - 150 + 110 * abs(math.sin(cut[act] * math.pi * 3)))
+    elif sc_ is not None:
+        tgtR = (360 + sc_ * 110, TABLE_Y - 60 - 30 * abs(math.sin(t * 12)))
+    else:
+        tgtR = None
+    stage_begin(ctx)
+    lia2d(ctx, "cut", t, armL="talk" if tgtR is None else "rest", targetL=(450, TABLE_Y - 60) if tgtR is not None else None,
+          armR="talk", targetR=tgtR)
+    if act is not None: knife(ctx, tgtR[0] - 10, tgtR[1] + 20, 0.0)
+    table(ctx, t)
+    tray(ctx, 540, TABLE_Y - 18, 560)
     for k in range(2):
-        cx = 380 + k * 320
+        cx = 430 + k * 200
         if cut[k] < 1:
-            apple(ctx, cx, 740 - abs(math.sin(t * 6 + k)) * 12, 0.95, t, 'scared' if cut[k] > 0 else 'happy', seed=k)
-            if 0 < cut[k]: knife(ctx, cx + 30, 560 + 160 * math.sin(cut[k] * math.pi), 0.0)
+            apple(ctx, cx, TABLE_Y - 80 - abs(math.sin(t * 6 + k)) * 10, 0.75, t, 'scared' if cut[k] > 0 else 'happy', seed=k)
         else:
             for j in range(2):
                 i = k * 2 + j
-                apple_half(ctx, cx - 70 + j * 140, 770, 0.85, seeds=scoop[i] < 1, seed=i, rot=(j - 0.5) * 0.2)
-                if 0 < scoop[i] < 1:   # sementes pulando fora
+                apple_half(ctx, cx - 55 + j * 110, TABLE_Y - 50, 0.7, seeds=scoop[i] < 1, seed=i, rot=(j - 0.5) * 0.2)
+                if 0 < scoop[i] < 1:
                     for q in range(4):
-                        ctx.arc(cx - 70 + j * 140 + q * 14, 760 - 160 * scoop[i] + 200 * scoop[i] ** 2, 5, 0, 2 * math.pi)
+                        ctx.arc(cx - 55 + j * 110 + q * 12, TABLE_Y - 60 - 160 * scoop[i] + 200 * scoop[i] ** 2, 5, 0, 2 * math.pi)
                         ctx.set_source_rgb(*hexc('5a3418')); ctx.fill()
     nh = sum(1 for c in cut if c >= 1) * 2
-    if nh and t < s1: counter(ctx, nh, 4, "METADES", (t - n0) * 2, y=530)
-    party(ctx, t, "cut", energy=1.0, extra={"ovinho": dict(mood='happy', jump=abs(math.sin(t * 5)) * 30)})
-    if t > s1:   # Brócolis faz um "joinha" com estrelinhas
-        for k in range(4):
-            ph = (t * 1.5 + k / 4) % 1; star(ctx, X_BR + 60, FLOOR - 340 - ph * 160, 14 * (1 - ph) + 4)
+    if nh and t < s1: later(counter, ctx, nh, 4, "METADES", (t - n0) * 2, y=490)
+    crew(ctx, t, "cut", energy=1.0)
+    if t > s1: hearts_up(ctx, t, X_BR, TABLE_Y - 280, 4, 40)
+    stage_end(ctx)
     draw_dialogue(ctx, "cut", t)
 
 def s_season(ctx, t, T):
@@ -268,36 +323,41 @@ def s_season(ctx, t, T):
     header(ctx, t, "PASSO 2", "Mel + bastante canela + aveia por cima")
     n0, nd, ne = Ln("season", 0); s1, d1, e1 = Ln("season", 1); s2, d2, e2 = Ln("season", 2); s3, d3, e3 = Ln("season", 3)
     np_ = narr_progress("season", t)
-    honey = clamp((np_ - 0.05) / 0.25); cin = clamp((np_ - 0.35) / 0.3) if t < s1 else 1; oats = clamp((np_ - 0.7) / 0.25)
-    cin = max(cin, clamp((t - s1) / d1))
-    tray(ctx, 540, 820)
-    for i in range(4):
-        apple_half(ctx, 300 + i * 160, 770, 0.85, seeds=False, honey=honey, cin=cin, oats=oats, seed=i)
-    if 0 < honey < 1:
-        honey_jar(ctx, 520 + honey * 200, 600, -2.2)
-        stream(ctx, 480 + honey * 200, 640, 300 + honey * 480, 760, hexc('f5b324'), 10, 0.9)
-    if 0 < oats < 1:
-        oat_bag(ctx, 380 + oats * 300, 600, -2.4)
-        powder(ctx, t, n0 + nd * 0.7, n0 + nd * 0.95, (380 + oats * 300, 620), (540, 770), n=40, seed=6, spread=120)
-    if s1 - 0.2 < t < e1 + 0.4:   # chuva de canela vinda da própria Dona Canela
-        powder(ctx, t, s1, e1 + 0.3, (X_CA, FLOOR - 420), (540, 770), n=90, seed=4, spread=90)
-    if 0 < honey < 1: counter(ctx, 1, 0, "1 COLHER DE MEL", (t - n0) * 2, y=530)
-    elif 0.35 <= np_ < 0.7 or s1 < t < e1: counter(ctx, 1, 0, "BASTANTE CANELA!", (t - n0 - nd * 0.35) * 2, y=530)
-    elif 0 < oats and t < s1: counter(ctx, 2, 0, "2 COLHERES DE AVEIA", (t - n0 - nd * 0.7) * 2, y=530)
+    honey = clamp((np_ - 0.05) / 0.25); oats = clamp((np_ - 0.7) / 0.25)
+    cin = max(clamp((np_ - 0.35) / 0.3) if t < s1 else 1, clamp((t - s1) / d1))
     hug = t > s3 - 0.2
-    party(ctx, t, "season", energy=1.0, lia_lean=(-0.12 * ease_out((t - s3 + 0.2) / 0.5) if hug else 0),
-          extra={"canela": dict(mood='shout' if s1 < t < e1 else 'diva', pose='shake' if s1 < t < e1 else 'hip', shake=1 if s1 < t < e1 else 0,
-                                spot=s1 < t < e1),
-                 "ovinho": dict(sugar=clamp((t - s1 - 0.5) / 1.5))})
-    if t > s2 - 0.4:   # Leite Condensado chora e ganha abraço
+    stage_begin(ctx)
+    if 0 < honey < 1:   # a Lia despeja o mel passando por cima das metades
+        hx = 360 + honey * 360
+        lia2d(ctx, "season", t, armL="talk", targetR=(hx + 40, TABLE_Y - 200), hold=lambda c, x, y: honey_jar(c, x - 10, y + 30, -2.3))
+        stream(ctx, hx, TABLE_Y - 150, hx - 10, TABLE_Y - 50, hexc('f5b324'), 10, 0.9)
+    elif 0 < oats < 1:
+        hx = 360 + oats * 360
+        lia2d(ctx, "season", t, armL="talk", targetR=(hx + 40, TABLE_Y - 220), hold=lambda c, x, y: oat_bag(c, x - 10, y + 40, -2.5))
+        powder(ctx, t, n0 + nd * 0.7, n0 + nd * 0.95, (hx, TABLE_Y - 180), (540, TABLE_Y - 50), n=30, seed=6, spread=110)
+    elif hug:   # abraço no Leite Condensado
+        lia2d(ctx, "season", t, armL="front", armR="front", lean=0.12 * ease_out((t - s3 + 0.2) / 0.5), mood='laugh' if t > e3 else None)
+    else:
+        lia2d(ctx, "season", t, armL="talk", armR="hip" if s1 < t < e1 else "talk", mood='laugh' if s1 < t < e1 else None)
+    table(ctx, t)
+    tray(ctx, 540, TABLE_Y - 18, 560)
+    for i in range(4):
+        apple_half(ctx, 375 + i * 110, TABLE_Y - 50, 0.7, seeds=False, honey=honey, cin=cin, oats=oats, seed=i)
+    if s1 - 0.2 < t < e1 + 0.4:
+        powder(ctx, t, s1, e1 + 0.3, (X_CA, TABLE_Y - 420), (540, TABLE_Y - 60), n=90, seed=4, spread=90)
+    if 0 < honey < 1: later(counter, ctx, 1, 0, "1 COLHER DE MEL", (t - n0) * 2, y=490)
+    elif 0.35 <= np_ < 0.7 or s1 < t < e1: later(counter, ctx, 1, 0, "BASTANTE CANELA!", (t - n0 - nd * 0.35) * 2, y=490)
+    elif 0 < oats and t < s1: later(counter, ctx, 2, 0, "2 COLHERES DE AVEIA", (t - n0 - nd * 0.7) * 2, y=490)
+    crew(ctx, t, "season", energy=1.0,
+         ca=dict(mood='shout' if s1 < t < e1 else 'diva', pose='shake' if s1 < t < e1 else 'hip', shake=1 if s1 < t < e1 else 0, spot=s1 < t < e1),
+         ov=dict(sugar=clamp((t - s1 - 0.5) / 1.5)))
+    if t > s2 - 0.4:
         pp = back_out(clamp((t - s2 + 0.4) / 0.4))
         hx = ease_out((t - s3) / 0.6) if t > s3 else 0
-        draw_lata(ctx, lerp(760, 640, hx), 1330, t, 0.7 * pp, 'joy' if t > s3 + 0.4 else 'cry', talk=speaking("season", t, "leite"),
+        draw_lata(ctx, lerp(690, 600, hx), TABLE_Y + 4, t, 0.62 * pp, 'joy' if t > s3 + 0.4 else 'cry', talk=speaking("season", t, "leite"),
                   jump=abs(math.sin(t * 8)) * 40 if t > s3 + 0.4 else 0)
-        if hug:
-            for k in range(5):
-                ph = (t * 1.2 + k / 5) % 1
-                star(ctx, 600 + math.sin(k * 2 + t) * 70, 1150 - ph * 220, 18 * (1 - ph) + 5, hexc('ff7fb6'))
+        if hug: hearts_up(ctx, t, 600, TABLE_Y - 200, 6, 80)
+    stage_end(ctx)
     draw_dialogue(ctx, "season", t)
 
 def s_air(ctx, t, T):
@@ -309,62 +369,76 @@ def s_air(ctx, t, T):
     mins = 15 - 15 * clamp((t - (n0 + nd * 0.5)) / (T - (n0 + nd * 0.5) - 0.8))
     out = 1 if np_ < 0.45 or t > T - 2.6 else 0
     timer = f"{int(mins):02d}:{int((mins % 1) * 60):02d}"
-    ctx.save(); ctx.translate(540, 900); ctx.scale(0.8, 0.8)
+    AX, AS = 420, 0.55
+    # a Lia empurra/puxa o cesto e dança enquanto espera
+    hand = (AX + 5, TABLE_Y - 60 + 33 * out)
+    waiting = np_ >= 0.55 and t < T - 2.6
+    stage_begin(ctx)
+    lia2d(ctx, "air", t, armL="rest" if not waiting else "dance", targetL=hand if not waiting else None,
+          armR="talk" if not waiting else "dance", jump=abs(math.sin(t * 6)) * 18 if waiting else 0)
+    table(ctx, t)
+    ctx.save(); ctx.translate(AX, TABLE_Y); ctx.scale(AS, AS)
     airfryer(ctx, 0, 0, t, basket_out=out, temp="180°", timer=timer, on=pre > 0.5)
     ctx.restore()
     if out:
         baked = clamp((15 - mins) / 15)
-        for i in range(4): apple_half(ctx, 420 + i * 80, 800, 0.55, seeds=False, honey=1, cin=1, oats=1, baked=baked, seed=i)
-    if pre > 0.5: steam(ctx, 540, 520, t, 3, 0.4)
-    if 0.45 <= np_: counter(ctx, 1, 0, timer, (t - n0 - nd * 0.45) * 2, y=530)
-    else: counter(ctx, 1, 0, "180 °C", (t - n0) * 2, y=530)
-    party(ctx, t, "air", energy=1.2,
-          extra={"ovinho": dict(mood='happy', jump=abs(math.sin(t * 4)) * 50 if t > s1 else 0, fan=s1 < t < s2),
-                 "cenoura": dict(tan=clamp((t - s2) / 1.2), shades=clamp((t - s2) / 0.4))})
-    if t > s1:   # cheirinho subindo
+        for i in range(4): apple_half(ctx, AX - 60 + i * 40, TABLE_Y - 75 + 33, 0.32, seeds=False, honey=1, cin=1, oats=1, baked=baked, seed=i)
+    if pre > 0.5: steam(ctx, AX, TABLE_Y - 260, t, 3, 0.35)
+    if 0.45 <= np_: later(counter, ctx, 1, 0, timer, (t - n0 - nd * 0.45) * 2, y=490)
+    else: later(counter, ctx, 1, 0, "180 °C", (t - n0) * 2, y=490)
+    crew(ctx, t, "air", energy=1.3, br=dict(x=AX, y=TABLE_Y - 230, mood='happy'),   # Brócolis dança em cima da airfryer
+         ov=dict(mood='happy', jump=abs(math.sin(t * 4)) * 50 if t > s1 else abs(math.sin(t * 5)) * 30, fan=s1 < t < s2),
+         ce=dict(tan=clamp((t - s2) / 1.2), shades=clamp((t - s2) / 0.4)))
+    if t > s1:
         for k in range(3):
             ph = (t * 0.8 + k / 3) % 1
             ctx.set_source_rgba(1, 0.75, 0.5, 0.5 * (1 - ph)); ctx.set_line_width(8)
-            x0 = 540 + (k - 1) * 60
-            ctx.move_to(x0, 600 - ph * 200); ctx.curve_to(x0 - 40, 560 - ph * 200, x0 + 40, 520 - ph * 200, x0, 480 - ph * 200); ctx.stroke()
+            x0 = AX + (k - 1) * 50
+            ctx.move_to(x0, 1000 - ph * 200); ctx.curve_to(x0 - 40, 960 - ph * 200, x0 + 40, 920 - ph * 200, x0, 880 - ph * 200); ctx.stroke()
+    stage_end(ctx)
     draw_dialogue(ctx, "air", t)
 
 def s_end(ctx, t, T):
-    b0, bd, b1 = Ln("end", 4)
-    if t >= b0 - 0.05:   # despedida: a Lia em tela cheia mandando beijinho
-        fi = min(47, int(clamp((t - b0) / bd) * 46) + 1)
-        im = img(f"beijo/{fi:03d}.png")
-        if im: ctx.set_source_surface(im, 0, 0); ctx.paint()
-        for k in range(10):
-            ph = (t * 0.9 + k / 10) % 1
-            star(ctx, 100 + k * 95, 1700 - ph * 900, 22 * (1 - ph) + 6, hexc('ff7fb6'))
-        return
     draw_bg(ctx, t)
+    b0, bd, b1 = Ln("end", 4)
     p = back_out(clamp(t / 0.6))
     ctx.save(); ctx.translate(W / 2, 300); ctx.scale(p, p); ctx.rotate(-0.04)
     text_c(ctx, "RECEITA PRONTA!", 0, 0, 100, RED, outline=(1, 1, 1), ow=24)
     q = back_out(clamp((t - 0.5) / 0.5)); ctx.scale(q, q)
     text_c(ctx, "Maçã assada na airfryer", 0, 96, 60, GREEN, outline=(1, 1, 1), ow=16)
     text_c(ctx, "para sua festa", 0, 160, 52, hexc('ff7fb6'), outline=(1, 1, 1), ow=14); ctx.restore()
-    s1 = Ln("end", 1)[0]
-    ellipse(ctx, 540, 800, 300, 64); fill_stroke(ctx, (1, 1, 1), 6)
+    n0, nd, ne = Ln("end", 0); s1 = Ln("end", 1)[0]
+    kiss = t > b0 - 0.1
+    # a Lia serve o iogurte, comemora e no fim manda beijinho
+    stage_begin(ctx)
+    if t < s1:
+        lia2d(ctx, "end", t, armL="talk", targetR=(420 + 100 * int(clamp((t - n0) / nd) * 3.99), TABLE_Y - 120))
+    elif not kiss:
+        lia2d(ctx, "end", t, armL="dance", armR="dance", mood='laugh' if not lia_talking("end", t) else None, jump=abs(math.sin(t * 6)) * 24)
+    else:
+        u = (t - b0) / bd
+        lia2d(ctx, "end", t, armL="heart", armR="mouth" if u < 0.55 else "up", mood='closed' if u < 0.55 else 'laugh')
+        hearts_up(ctx, t, X_LIA + 120, 1000, 8, 120)
+    table(ctx, t)
+    ellipse(ctx, 540, TABLE_Y - 10, 250, 46); fill_stroke(ctx, (1, 1, 1), 6)
     for i in range(4):
         qq = back_out(clamp((t - 0.2 - i * 0.12) / 0.3))
         if qq > 0:
-            apple_half(ctx, 340 + i * 135, 780 - (1 - qq) * 300 - abs(math.sin(t * 6 + i)) * 8, 0.9, seeds=False, honey=1, cin=1, oats=1, baked=0.8, seed=i)
-            yq = clamp((t - 1.0 - i * 0.3) / 0.4)
+            ax = 405 + i * 90
+            apple_half(ctx, ax, TABLE_Y - 40 - (1 - qq) * 300 - abs(math.sin(t * 6 + i)) * 6, 0.62, seeds=False, honey=1, cin=1, oats=1, baked=0.8, seed=i)
+            yq = clamp((t - n0 - i * nd / 4) / 0.4)
             if yq > 0:
-                ctx.save(); ctx.translate(340 + i * 135, 760); ctx.scale(yq, yq)
-                ctx.arc(0, 0, 26, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); ctx.set_source_rgba(*INK, 0.3); ctx.set_line_width(3); ctx.stroke(); ctx.restore()
-    if t < s1: yogurt(ctx, 880, 700, 1.0)
+                ctx.save(); ctx.translate(ax, TABLE_Y - 55); ctx.scale(yq, yq)
+                ctx.arc(0, 0, 20, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve(); ctx.set_source_rgba(*INK, 0.3); ctx.set_line_width(3); ctx.stroke(); ctx.restore()
     for i in range(8):
         a = 0.5 + 0.5 * math.sin(t * 6 + i * 1.3); ang = i / 8 * 2 * math.pi
-        sparkle(ctx, 540 + 330 * math.cos(ang), 760 + 150 * math.sin(ang), 24 * a + 8, a)
+        sparkle(ctx, 540 + 330 * math.cos(ang), 1000 + 120 * math.sin(ang), 24 * a + 8, a)
     confetti(ctx, t, s1 + 0.1, 540, 900, 3.5)
-    party(ctx, t, "end", energy=1.8, extra={"canela": dict(mood='laugh', pose='kiss' if speaking("end", t, "canela") else 'hip'),
-                                             "cenoura": dict(tan=1, shades=1)})
-    draw_lata(ctx, 640, 1330, t, 0.55, 'joy', jump=abs(math.sin(t * 6 + 2)) * 40)
-    draw_pao(ctx, 250, 1300, t, 0.55, 'happy' if False else 'sleep', rot=math.sin(t * 5) * 0.1)
+    crew(ctx, t, "end", energy=1.9, ca=dict(mood='laugh', pose='kiss' if speaking("end", t, "canela") or kiss else 'hip'),
+         ce=dict(tan=1, shades=1))
+    draw_lata(ctx, 640, TABLE_Y + 4, t, 0.5, 'joy', jump=abs(math.sin(t * 6 + 2)) * 40)
+    draw_pao(ctx, 250, TABLE_Y - 40, t, 0.5, 'proud' if False else 'sleep', rot=math.sin(t * 5) * 0.1)
+    stage_end(ctx)
     draw_dialogue(ctx, "end", t)
 
 SCENE_FUNCS = {"intro": s_intro, "ingr": s_ingr, "cut": s_cut, "season": s_season, "air": s_air, "end": s_end}
@@ -372,13 +446,13 @@ SCENE_FUNCS = {"intro": s_intro, "ingr": s_ingr, "cut": s_cut, "season": s_seaso
 def sfx_events(Ln, starts, T):
     ev = [dict(sfx="pop", t=max(0, starts[n] - 0.12), gain=0.5) for n in ORDER[1:]]
     tv1 = Ln("intro", 0)[2]
-    ev += [dict(sfx="sparkle", t=tv1 + 0.1, gain=0.8), dict(sfx="pop", t=tv1 + 0.15, gain=0.7)]
+    ev += [dict(sfx="sparkle", t=tv1 + 0.1, gain=0.8), dict(sfx="pop", t=tv1 + 0.75, gain=0.7)]
     ev.append(dict(sfx="sparkle", t=Ln("intro", 6)[0], gain=0.7))
     n0, nd, _ = Ln("ingr", 0)
     ev += [dict(sfx="pop", t=n0 + nd * (i / 5 * 0.9), gain=0.35) for i in range(5)]
-    ev.append(dict(sfx="trip", t=Ln("ingr", 2)[0] + 1.3, gain=0.5))
+    ev.append(dict(sfx="trip", t=Ln("ingr", 2)[0] + 1.4, gain=0.5))
     n0, nd, _ = Ln("cut", 0)
-    ev += [dict(sfx="chop", t=n0 + nd * (0.05 + k * 0.2 + 0.07), gain=0.6, maxlen=0.4) for k in range(2)]
+    ev += [dict(sfx="chop", t=n0 + nd * (0.05 + k * 0.2 + 0.03), gain=0.6, maxlen=nd * 0.15) for k in range(2)]
     ev += [dict(sfx="pop", t=n0 + nd * (0.5 + k * 0.1 + 0.08), gain=0.35) for k in range(4)]
     s1 = Ln("season", 1)[0]
     ev.append(dict(sfx="sparkle", t=s1, gain=0.6))

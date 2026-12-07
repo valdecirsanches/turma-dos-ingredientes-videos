@@ -64,6 +64,12 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         ctx.move_to(side * 34, -150); ctx.line_to(fx, fy - 20); ctx.stroke()
         ellipse(ctx, fx + side * 12, fy - 6, 40, 20); fill_stroke(ctx, d.shoes, 6)
     ctx.save(); ctx.translate(0, -150); ctx.rotate(sway); ctx.scale(1, breath); ctx.translate(0, 150)
+    if d.name == "lia":   # cabelo comprido atrás do corpo
+        cyh = -440; sw2 = math.sin(w * 2.2) * 8
+        ctx.new_path(); ctx.move_to(-132, cyh - 30); ctx.curve_to(-150, cyh - 170, 150, cyh - 170, 132, cyh - 30)
+        ctx.curve_to(150, cyh + 60, 165 + sw2, cyh + 150, 128 + sw2, cyh + 205); ctx.line_to(-128 + sw2, cyh + 205)
+        ctx.curve_to(-165 + sw2, cyh + 150, -150, cyh + 60, -132, cyh - 30); ctx.close_path()
+        ctx.set_source_rgb(*hexc('e39b55')); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
     # tronco
     ctx.new_path(); ctx.move_to(-78, -300); ctx.curve_to(-96, -230, -100, -170, -86, -128)
     ctx.line_to(86, -128); ctx.curve_to(100, -170, 96, -230, 78, -300); ctx.close_path()
@@ -76,6 +82,19 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
             for j in range(3):
                 ctx.arc(-40 + i * 27 + (j % 2) * 12, -240 + j * 38, 5, 0, 2 * math.pi); ctx.fill()
         ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.move_to(-52, -262); ctx.line_to(-30, -305); ctx.move_to(52, -262); ctx.line_to(30, -305); ctx.stroke()
+    elif d.name == "lia":   # avental rosa de bolinhas/corações com babado + mangas bufantes lilás
+        for side in (-1, 1):
+            ctx.new_path(); ctx.arc(side * 82, -282, 40, 0, 2 * math.pi); fill_stroke(ctx, d.shirt, 6)
+        ctx.new_path(); ctx.move_to(-56, -268); ctx.line_to(56, -268); ctx.line_to(74, -130); ctx.line_to(-74, -130); ctx.close_path()
+        fill_stroke(ctx, hexc('ffb3d1'), 5)
+        for i in range(4):
+            for j in range(3):
+                hx_, hy_ = -38 + i * 25 + (j % 2) * 12, -238 + j * 36
+                ctx.move_to(hx_, hy_ + 5); ctx.curve_to(hx_ - 9, hy_ - 2, hx_ - 4, hy_ - 9, hx_, hy_ - 4)
+                ctx.curve_to(hx_ + 4, hy_ - 9, hx_ + 9, hy_ - 2, hx_, hy_ + 5); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+        for k in range(7):   # babado
+            ctx.new_path(); ctx.arc(-66 + k * 22, -130, 12, 0, math.pi); ctx.set_source_rgb(*hexc('ff8fbd')); ctx.fill()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.move_to(-50, -268); ctx.line_to(-30, -305); ctx.move_to(50, -268); ctx.line_to(30, -305); ctx.stroke()
     else:   # camiseta com estampa de estrela
         star(ctx, 0, -220, 26, (1, 0.85, 0.2))
     # braços (IK)
@@ -110,6 +129,7 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
     ellipse(ctx, 0, cy, 118, 112); fill_stroke(ctx, d.skin, 7)
     # orelhas
     for side in (-1, 1):
+        if d.name == "lia": continue
         ellipse(ctx, side * 116, cy + 10, 18, 26); fill_stroke(ctx, d.skin, 5)
         if d.name == "zeze":   # argolas que balançam
             sw = math.sin(w * 6 + side) * 0.3
@@ -131,6 +151,31 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         ctx.set_source_rgb(1, 1, 1)
         for k in range(6): ctx.arc(-90 + k * 36, -2, 5, 0, 2 * math.pi); ctx.fill()
         ctx.restore()
+    elif d.name == "lia":
+        HAIR = hexc('e39b55'); HAIR2 = hexc('c97c3a')
+        # franja de lado
+        ctx.new_path(); ctx.move_to(-120, cy - 10); ctx.curve_to(-120, cy - 140, 110, cy - 150, 124, cy - 20)
+        ctx.curve_to(80, cy - 70, 10, cy - 90, -40, cy - 60); ctx.curve_to(-70, cy - 40, -100, cy - 10, -120, cy - 10); ctx.close_path()
+        ctx.set_source_rgb(*HAIR); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
+        ctx.set_source_rgb(*HAIR2); ctx.set_line_width(4)
+        for k in range(4): ctx.move_to(-60 + k * 40, cy - 110); ctx.curve_to(-40 + k * 40, cy - 90, -20 + k * 40, cy - 80, -10 + k * 40, cy - 66); ctx.stroke()
+        # trança caindo no ombro direito (balança)
+        bsw = math.sin(w * 2.6) * 10
+        for k in range(7):
+            bx, by = 96 + k * 4 + bsw * (k / 6), cy + 70 + k * 46
+            ellipse(ctx, bx, by, 34 - k * 2, 28); ctx.set_source_rgb(*(HAIR if k % 2 == 0 else HAIR2)); ctx.fill_preserve()
+            ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.stroke()
+        bx, by = 96 + 7 * 4 + bsw, cy + 70 + 7 * 46 - 10
+        for a in range(5):   # florzinha na ponta da trança
+            ang = a * 2 * math.pi / 5; ellipse(ctx, bx + math.cos(ang) * 12, by + math.sin(ang) * 12, 9, 9); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+        ctx.arc(bx, by, 6, 0, 2 * math.pi); ctx.set_source_rgb(*hexc('ffd23f')); ctx.fill()
+        # margarida no cabelo
+        fx_, fy_ = -78, cy - 92
+        for a in range(8):
+            ang = a * math.pi / 4 + w * 0.3
+            ctx.save(); ctx.translate(fx_ + math.cos(ang) * 18, fy_ + math.sin(ang) * 18); ctx.rotate(ang)
+            ellipse(ctx, 0, 0, 14, 7); fill_stroke(ctx, (1, 1, 1), 3); ctx.restore()
+        ctx.new_path(); ctx.arc(fx_, fy_, 11, 0, 2 * math.pi); fill_stroke(ctx, hexc('ffc83d'), 3)
     else:
         rnd = random.Random(5)
         for k in range(14):
@@ -163,10 +208,16 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
             ellipse(ctx, exx, ey0, 26 * big, 32 * big * (1 - 0.9 * b)); fill_stroke(ctx, (1, 1, 1), 5)
             if b < 0.5:
                 px, py = exx + lx * 8 + 2 * side, ey0 + ly * 8 + 4
-                ctx.arc(px, py, 14 * (0.8 if big > 1 else 1), 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
+                if d.name == "lia":
+                    ctx.arc(px, py, 19, 0, 2 * math.pi); ctx.set_source_rgb(*hexc('9a6a2e')); ctx.fill()
+                ctx.arc(px, py, (11 if d.name == "lia" else 14) * (0.8 if big > 1 else 1), 0, 2 * math.pi); ctx.set_source_rgb(*INK); ctx.fill()
                 ctx.arc(px - 5, py - 6, 5, 0, 2 * math.pi); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+            if d.name == "lia":   # cílios
+                ctx.set_source_rgb(*INK); ctx.set_line_width(5)
+                for k in range(3):
+                    ctx.move_to(exx + side * (10 + k * 8), ey0 - 30 * big + 2); ctx.line_to(exx + side * (16 + k * 12), ey0 - 30 * big - 14); ctx.stroke()
         # sobrancelhas expressivas
-        ctx.set_source_rgb(*hexc('241812')); ctx.set_line_width(11); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgb(*(hexc('a8622c') if d.name == "lia" else hexc('241812'))); ctx.set_line_width(8 if d.name == "lia" else 11); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         up = {"shock": 26, "scared": 20, "happy": 8, "laugh": 10, "angry": -6, "cry": 6, "sly": 0}.get(mood, 4)
         tilt = {"angry": 14, "cry": -16, "scared": -10, "sly": 8 * side}.get(mood, 0)
         base = ey0 - 44 - up
@@ -175,11 +226,15 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
     for side in (-1, 1):
         ellipse(ctx, side * 72, cy + 42, 22 + 10 * cheeks_full, 12 + 8 * cheeks_full)
         ctx.set_source_rgba(*hexc('ff6f6f'), 0.45 + 0.3 * cheeks_full); ctx.fill()
+    if d.name == "lia":   # sardinhas
+        ctx.set_source_rgba(*hexc('c9804a'), 0.8)
+        for side in (-1, 1):
+            for (fx2, fy2) in ((60, 26), (78, 34), (66, 44), (86, 22)): ctx.arc(side * fx2, cy + fy2, 3.2, 0, 2 * math.pi); ctx.fill()
     # nariz
     ellipse(ctx, 0, cy + 30, 13, 10); ctx.set_source_rgba(*mix(d.skin, INK, 0.35), 1); ctx.fill()
     # boca (sincronia labial)
     my = cy + 68
-    lip = hexc('b3242c') if d.name == "zeze" else INK
+    lip = hexc('b3242c') if d.name == "zeze" else (hexc('e0457b') if d.name == "lia" else INK)
     o = tk
     if mood in ("shock", "scared"): o = max(o, 0.65)
     if mood == "laugh": o = max(o, 0.75)
@@ -229,6 +284,7 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
     return hands
 
 ZEZE = Doll("zeze", hexc('9a6440'), hexc('f29a2e'), hexc('3a3f8f'), hexc('d9302c'))
+LIA = Doll("lia", hexc('f6d2bd'), hexc('c9a6e8'), hexc('f6d2bd'), hexc('ff8fbd'))
 JUNINHO = Doll("juninho", hexc('d29a6c'), hexc('2f9a4f'), hexc('3b6cc4'), hexc('f2f2f2'))
 
 def croc_bag(ctx, x, y, s=1.0, rot=0.0, open_=True):
