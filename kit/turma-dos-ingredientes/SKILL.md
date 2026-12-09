@@ -5,21 +5,43 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
 
 # Turma dos Ingredientes: episódio a cada 2 dias
 
-## Publicação (pedido do usuário — obrigatório)
-- Publica **1 episódio a cada 2 dias**, às 17h (Brasília). Quem decide é `episodios/LOG.md` (última linha = último post):
-  se hoje for menor que última data + 2 dias → não faça nada.
-- **A Chef Lia SAIU da série** (pedido do usuário em 08/12). Não gere, não publique e não cite a Lia. O "especial
-  semanal" também acabou. Vídeos antigos com a Lia ficam em `episodios/arquivado/` e nunca são publicados.
-- Formatos: `animado` (Turma dos Ingredientes 2D, a automação gera este) e `realista` (Tia Zezé & Juninho realistas,
-  caros: ~34 mil créditos; a automação NÃO gera, só publica se já estiver aprovado na fila).
-- **FILA:** vídeos que o usuário APROVOU ficam em `episodios/fila/<formato>__<slug>.mp4`. Os que ele ainda não aprovou
-  ficam em `episodios/aguardando-aprovacao/` e NUNCA são publicados pela automação. No dia de postar: se houver vídeo na
-  fila, publique o mais antigo (intercalando `realista` e `animado` quando houver dos dois), mova-o para
-  `episodios/AAAA-MM-DD-<slug>.mp4` e registre no LOG. Fila vazia → gere um episódio `animado` novo.
-- **Próxima receita da Turma (pedido do usuário em 08/12): "doce do príncipe"** — Príncipe Negro (docinho de coco
-  coberto de chocolate) em versão leve: coco ralado sem açúcar, ovo, pouco açúcar/adoçante culinário, chocolate 70%,
-  bolinhas assadas na airfryer em vez de ir ao fogo com muito açúcar. Faça esta antes de qualquer outra receita nova.
+## Publicação (pedido do usuário em 08/12 — obrigatório)
+- **1 vídeo POR DIA**, às 17h (Brasília), **alternando**: Tia Zezé & Juninho (realista) → Turma dos Ingredientes (3D) →
+  Tia Zezé → Turma → ... Quem decide é `episodios/LOG.md` (última linha = último post agendado/publicado):
+  - se já existe post para hoje (ou data futura) no LOG → não faça nada;
+  - se o último foi `realista` → hoje é Turma 3D (`animado3d`); se foi `animado`/`animado3d` → hoje é `realista`.
+- **A Chef Lia SAIU da série.** Não gere, não publique e não cite a Lia. Não existe mais especial semanal.
+- **Só publique vídeos aprovados pelo usuário** (`episodios/fila/`). O que você gerar vai para
+  `episodios/aguardando-aprovacao/` e o usuário é avisado para ver; nada sai de lá sem o OK dele.
+  No dia de postar: se há na fila um vídeo do formato do dia, publique ESSE, mova para `episodios/AAAA-MM-DD-<slug>.mp4`
+  e registre no LOG. Se a fila do formato estiver vazia, gere o próximo episódio daquele formato e deixe aguardando
+  aprovação (avise o usuário com o vídeo).
+- **Créditos:** realista custa ~34 mil créditos; Turma 3D ~2–3 mil. O usuário escolheu "até acabar o saldo": gere
+  realista enquanto `account_get_usage` mostrar pelo menos 40 mil livres; abaixo disso, avise o usuário que os
+  créditos estão acabando e não gere realista (a Turma 3D continua enquanto houver mais de 3 mil).
+- **Próxima receita da Turma: "doce do príncipe"** — Príncipe Negro (docinho de coco coberto de chocolate) em versão
+  leve: coco ralado sem açúcar, ovo, pouco açúcar, chocolate 70%, bolinhas assadas na airfryer.
 - Nunca repita receita já listada no LOG.
+
+## TURMA DOS INGREDIENTES EM 3D (padrão atual, aprovado em 08/12)
+Modelo: `episodes/batata3d.py`. Elenco 3D pronto e pago em `assets/cast3d/` (`<nome>.png` boca fechada,
+`<nome>_fala.png` boca aberta, recortados, 900 px de altura): ovinho, canela, cenoura, brocolis, batata; cenário
+`cozinha.jpg` (1080x1920, balcão em y≈1345); objetos `tabua.png`, `tigela.png`, `airfryer.png`.
+- `toon(ctx, quem, x, t, cena, jump=, rot=, shake=, squash=, sweat=, shine=, scale=)` anima o boneco 3D (respira,
+  pula, estica/achata, treme, troca a boca sincronizada com a voz). `blit()` desenha objetos 3D.
+- **Personagem novo** (convidado da receita): `bytedance-seedream-5-lite` 1 imagem "3D animated feature film character
+  render ... isolated on a pure white seamless background" (~212) + `creative_edit_image` com `bytedance-seedream-5.5`
+  "same image ... only change: mouth wide open" (~127); depois `python3 scripts/cutout.py raw.png cut.png - 200` e
+  `python3 scripts/mouth.py cut.png raw_aberta.png <nome>_fala.png <nome>.png 200`, e reduza para 900 px de altura.
+  Objetos novos da receita: 1 imagem com 2–3 objetos em fundo branco, recortados.
+- **Obrigatório em todo episódio 3D:** legenda grande com nome de quem fala (`subtitle`), receita escrita em cada passo
+  (`step_card`), **foto REAL do prato pronto** (seedream "Real food photography", ~212) na cena final e a cena
+  `receita` com ingredientes + modo de preparo completos sobre a foto, fechando com "Segue o canal, que sempre temos
+  receitas novas!".
+- **Falas sem corte:** separe as vozes SEMPRE com `scripts/split_lines.py` (por silêncio, já com folga no início e no
+  fim) e confira: cada wav tem que começar e terminar em silêncio (abaixo de -45 dB nos últimos 60 ms). Nunca corte
+  por timestamp de palavra.
+- Custo típico: vozes ~1,5 mil + convidado ~340 + objetos ~212 + prato ~212 ≈ **2,5 mil créditos**.
 
 Série de receitas em vídeo vertical em que os próprios ingredientes são personagens. Cada episódio é uma receita
 brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiza tudo: você só escreve o
