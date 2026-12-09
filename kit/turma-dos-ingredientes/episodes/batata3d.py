@@ -394,37 +394,17 @@ def s_receita(ctx, t, T):
     s = img("prato_batata.png"); k = H / s.get_height() * 1.0
     ctx.save(); ctx.translate(W / 2, H / 2); zz = 1.05 + 0.02 * t / max(T, 1); ctx.scale(k * zz, k * zz)
     ctx.translate(-s.get_width() / 2, -s.get_height() / 2); ctx.set_source_surface(s, 0, 0); ctx.paint(); ctx.restore()
-    ctx.set_source_rgba(0, 0, 0, 0.35); ctx.paint()
-    p = back_out(clamp(t / 0.5))
-    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(p, p); ctx.translate(-W / 2, -H / 2)
-    rrect(ctx, 50, 190, W - 100, 1180, 40); ctx.set_source_rgba(1, 1, 1, 0.95); ctx.fill_preserve()
-    ctx.set_source_rgb(*INK); ctx.set_line_width(6); ctx.stroke()
-    y = 230
-    def chip(txt, col):
-        nonlocal y
-        font(ctx, 42); w = ctx.text_extents(txt).x_advance + 60
-        rrect(ctx, W / 2 - w / 2, y, w, 66, 33); fill_stroke(ctx, col, 4); text_c(ctx, txt, W / 2, y + 47, 42, (1, 1, 1)); y += 130
-    chip("INGREDIENTES", RED)
-    for it in INGR:
-        ctx.set_source_rgb(*GOLD); ctx.arc(115, y - 14, 14, 0, 2 * math.pi); ctx.fill()
-        font(ctx, 44, bold=True); ctx.set_source_rgb(*INK); ctx.move_to(145, y); ctx.show_text(it); y += 66
-    y += 24; chip("MODO DE PREPARO", GREEN)
-    for i, st in enumerate(STEPS):
-        font(ctx, 44); lines = wrapc(ctx, st, 800)
-        ctx.set_source_rgb(*GREEN); ctx.arc(118, y - 14, 26, 0, 2 * math.pi); ctx.fill()
-        text_c(ctx, str(i + 1), 118, y, 34, (1, 1, 1))
-        for kk, l in enumerate(lines):
-            font(ctx, 44); ctx.set_source_rgb(*INK); ctx.move_to(165, y + kk * 56); ctx.show_text(l)
-        y += 56 * len(lines) + 20
-    ctx.restore()
+    # só o prato de verdade, limpo (pedido do usuário: nada por cima do prato)
+    g = cairo.LinearGradient(0, H - 700, 0, H); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(1, 0, 0, 0, 0.45)
+    ctx.set_source(g); ctx.rectangle(0, H - 700, W, 700); ctx.fill()
     # Ovinho e Canela acenando embaixo
     toon(ctx, "ovinho", 200, t, "receita", y=1900, scale=0.9, jump=hopj(t, 5, 25))
     toon(ctx, "canela", 900, t, "receita", y=1920, scale=0.8, jump=hopj(t, 5.5, 20))
     subtitle(ctx, "receita", t)
     # selo do canal
     font(ctx, 38); w = ctx.text_extents("@focusanimation1124").x_advance + 50
-    rrect(ctx, W / 2 - w / 2, 1400, w, 62, 31); ctx.set_source_rgba(0, 0, 0, 0.6); ctx.fill()
-    text_c(ctx, "@focusanimation1124", W / 2, 1443, 38, (1, 1, 1))
+    rrect(ctx, W / 2 - w / 2, 1390, w, 62, 31); ctx.set_source_rgba(0, 0, 0, 0.6); ctx.fill()
+    text_c(ctx, "@focusanimation1124", W / 2, 1433, 38, (1, 1, 1))
 
 SCENE_FUNCS = {"intro": s_intro, "ingr": s_ingr, "cut": s_cut, "season": s_season, "air": s_air, "end": s_end,
                "receita": s_receita}
