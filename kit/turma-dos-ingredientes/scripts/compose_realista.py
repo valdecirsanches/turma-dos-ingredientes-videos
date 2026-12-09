@@ -97,6 +97,43 @@ for i, (name, o) in enumerate(SEGS):
         run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", filt, "-map", "[v]", "-map", "[a]",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", "-t", f"{dur:.3f}", out])
     parts.append(out)
+
+# ---- cartão final com a receita escrita (pedido do usuário) ----
+RECIPE_ING = ["500 g de peito de frango em cubos", "2 dentes de alho amassados", "Suco de ½ limão e sal a gosto",
+              "1 xícara de flocos de milho sem açúcar", "2 ovos batidos", "Iogurte natural para o molho"]
+RECIPE_STEPS = ["Tempere o frango com alho, limão e sal.", "Triture os flocos de milho.",
+                "Passe cada pedaço no ovo e depois nos flocos.", "Airfryer a 200 °C por 15 min, virando na metade.",
+                "Sirva com o molho de iogurte."]
+def recipe_png(path, title):
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([40, 50, W - 40, 160], radius=26, fill=(255, 216, 77, 255), outline=(217, 58, 50, 255), width=7)
+    d.text((W / 2, 106), title, font=font(60, True), fill=(217, 58, 50), anchor="mm")
+    d.rounded_rectangle([50, 210, W - 50, H - 540], radius=40, fill=(255, 255, 255, 238), outline=(59, 36, 24, 255), width=6)
+    y = 250
+    def head(txt, col):
+        nonlocal y
+        tw = d.textlength(txt, font=font(42, True)) + 60
+        d.rounded_rectangle([W / 2 - tw / 2, y, W / 2 + tw / 2, y + 66], radius=33, fill=col)
+        d.text((W / 2, y + 33), txt, font=font(42, True), fill="white", anchor="mm"); y += 90
+    head("INGREDIENTES", (217, 58, 50))
+    for it in RECIPE_ING:
+        d.ellipse([100, y + 10, 130, y + 40], fill=(242, 180, 60))
+        d.text((150, y), it, font=font(42), fill=(59, 36, 24)); y += 64
+    y += 20; head("MODO DE PREPARO", (47, 143, 91))
+    for i, st in enumerate(RECIPE_STEPS):
+        lines = wrap(d, st, font(42), 780)
+        d.ellipse([92, y + 2, 144, y + 54], fill=(47, 143, 91)); d.text((118, y + 28), str(i + 1), font=font(36, True), fill="white", anchor="mm")
+        for k, l in enumerate(lines): d.text((165, y + k * 56), l, font=font(42), fill=(59, 36, 24))
+        y += 56 * len(lines) + 16
+    d.rounded_rectangle([W / 2 - 250, H - 250, W / 2 + 250, H - 190], radius=30, fill=(0, 0, 0, 150))
+    d.text((W / 2, H - 220), "@focusanimation1124", font=font(40, True), fill="white", anchor="mm")
+    im.save(path)
+recipe_png("ov/receita.png", "NUGGETS SEM FRITURA!")
+run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.1", "-i", "v/A5.mp4", "-frames:v", "1", "ov/prato.png"])
+run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", "ov/prato.png", "-i", "ov/receita.png", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+     "-filter_complex", f"[0:v]scale={W}:-2,crop={W}:{H},zoompan=z='1+0.0008*on':d=1:s={W}x{H}:fps={FPS},gblur=sigma=6[b];[b][1:v]overlay=0:0,format=yuv420p[v]",
+     "-map", "[v]", "-map", "2:a", "-t", "7", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", "seg/99_receita.mp4"])
+parts.append("seg/99_receita.mp4")
 open("list.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
      "-c:a", "aac", "-b:a", "192k", "body.mp4"])

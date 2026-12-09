@@ -4,3 +4,4 @@
 | 2026-12-06 | Rabanada de Natal | animado |
 | 2026-12-06 | Salpicão da Tia Zezé | bonecos |
 | 2026-12-07 | Pudim de leite (Chef Lia) — Metricool 10h | lia |
+| 2026-12-09 | Nuggets da Tia Zezé na airfryer (realista) — Metricool 17h | realista |
