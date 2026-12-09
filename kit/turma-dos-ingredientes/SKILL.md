@@ -1,32 +1,25 @@
 ---
 name: turma-dos-ingredientes
-description: Produz e publica os episódios da série de receitas (Turma dos Ingredientes animada OU Chef Lia, a bonequinha delicada) em vídeo vertical 1080x1920 com vozes do ElevenLabs e posta como YouTube Short, intercalando os dois formatos a cada 2 dias. Use para "episódio do dia", "nova receita", "Chef Lia" ou o post automático.
+description: Produz e publica os episódios da série de receitas Turma dos Ingredientes (animada 2D; e Tia Zezé & Juninho realistas sob pedido) em vídeo vertical 1080x1920 com vozes do ElevenLabs e posta como YouTube Short a cada 2 dias. Use para "episódio do dia", "nova receita" ou o post automático.
 ---
 
-# Turma dos Ingredientes + Chef Lia: episódio a cada 2 dias
+# Turma dos Ingredientes: episódio a cada 2 dias
 
-## Rodízio de publicação (pedido do usuário — obrigatório)
-- Publica **1 episódio a cada 2 dias**, às 17h (Brasília), **intercalando**: Chef Lia → Turma animada → Chef Lia → ...
-- Quem decide é `episodios/LOG.md` (última linha = último post, agendado ou publicado):
-  - se a data de hoje for menor que última data + 2 dias → não faça nada;
-  - se o último formato foi `lia` → hoje é **Turma animada** (seção abaixo, referência `episodes/rabanada.py`);
-  - se foi `animado` (ou `bonecos`) → hoje é **Chef Lia** (seção "Chef Lia").
-- Os bonequinhos Tia Zezé/Juninho saíram do rodízio (só se o usuário pedir).
+## Publicação (pedido do usuário — obrigatório)
+- Publica **1 episódio a cada 2 dias**, às 17h (Brasília). Quem decide é `episodios/LOG.md` (última linha = último post):
+  se hoje for menor que última data + 2 dias → não faça nada.
+- **A Chef Lia SAIU da série** (pedido do usuário em 08/12). Não gere, não publique e não cite a Lia. O "especial
+  semanal" também acabou. Vídeos antigos com a Lia ficam em `episodios/arquivado/` e nunca são publicados.
+- Formatos: `animado` (Turma dos Ingredientes 2D, a automação gera este) e `realista` (Tia Zezé & Juninho realistas,
+  caros: ~34 mil créditos; a automação NÃO gera, só publica se já estiver aprovado na fila).
+- **FILA:** vídeos que o usuário APROVOU ficam em `episodios/fila/<formato>__<slug>.mp4`. Os que ele ainda não aprovou
+  ficam em `episodios/aguardando-aprovacao/` e NUNCA são publicados pela automação. No dia de postar: se houver vídeo na
+  fila, publique o mais antigo (intercalando `realista` e `animado` quando houver dos dois), mova-o para
+  `episodios/AAAA-MM-DD-<slug>.mp4` e registre no LOG. Fila vazia → gere um episódio `animado` novo.
+- **Próxima receita da Turma (pedido do usuário em 08/12): "doce do príncipe"** — Príncipe Negro (docinho de coco
+  coberto de chocolate) em versão leve: coco ralado sem açúcar, ovo, pouco açúcar/adoçante culinário, chocolate 70%,
+  bolinhas assadas na airfryer em vez de ir ao fogo com muito açúcar. Faça esta antes de qualquer outra receita nova.
 - Nunca repita receita já listada no LOG.
-- **FILA (pedido do usuário: "vai guardando os vídeos")**: vídeos prontos e APROVADOS pelo usuário ficam em (os que ele ainda não aprovou ficam em `episodios/aguardando-aprovacao/` e NUNCA são publicados pela automação)
-  `episodios/fila/<formato>__<slug>.mp4` (formato = `animado`, `lia` ou `especial`). Antes de gerar qualquer coisa,
-  veja se há na fila um vídeo do formato de hoje: se houver, publique ESSE (custo zero), mova-o para
-  `episodios/AAAA-MM-DD-<slug>.mp4` e registre no LOG. Só gere episódio novo quando a fila daquele formato estiver vazia.
-- **ESPECIAL DA FAMÍLIA, 1x por semana** (pedido do usuário): se o LOG não tiver nenhum `especial` nos últimos 7 dias,
-  o post de hoje é o ESPECIAL (em vez do rodízio). Depois dele o rodízio Lia/Turma continua a partir do último formato
-  que não foi especial. Modelo: `episodes/especial_maca.py` (todo mundo junto: Ovinho, Canela, Cenoura, Brócolis,
-  Seu Pão, Leite Condensado e a CHEF LIA, que sai da TV e narra). TODOS ATRÁS/EM CIMA DE UMA MESA cozinhando
-  (`table()`, palco ampliado com `stage_begin/stage_end`). A Lia é a versão 2D animada (`draw_doll(ctx, LIA, ...)` em
-  dolls.py): boca sincronizada com a voz, braços fazendo cada passo (mão vai até o item com `targetR/targetL`, segura
-  pote com `hold=`), trança balançando, abraço, dança e beijinho. Alegria total e descontração: todos dançando e
-  pulando o tempo todo, confete, abraços, ninguém parado. O áudio da TV vem dos clipes prontos:
-  `falas/liatv_0.wav` (de assets/lia/lia_ola.mp4) e `falas/liatv_1.wav` (de assets/lia/lia_beijo.mp4). Custo: só as vozes.
-  (Lia 3D com boca real custa ~500 créditos por segundo — só se o usuário pedir e houver créditos.)
 
 Série de receitas em vídeo vertical em que os próprios ingredientes são personagens. Cada episódio é uma receita
 brasileira fácil, contada em 6 a 9 cenas com piadas. O kit desta pasta renderiza tudo: você só escreve o
@@ -62,7 +55,7 @@ Esquentadinha, Cenoura Vaidosa). Desenhe o convidado no arquivo do episódio, no
 
 ## Canal (pedido do usuário)
 - O @ do canal é **@focusanimation1124**. Todo selo/@ que aparecer no vídeo ou na descrição é esse (nunca "@Chef Lia"
-  nem outro @ inventado). Chef Lia é só o nome da personagem.
+  nem outro @ inventado).
 
 ## Linguagem (pedido do usuário — obrigatório)
 - **Nunca use a palavra "Natal"** (nem "natalino", "#natal", "ceia de Natal", "Feliz Natal") em falas, narração,
@@ -85,32 +78,16 @@ A receita precisa ser **acompanhada na prática**:
   `tiny_egg` (ovo que racha), `whisk`, `bottle`, `flames`, `towel_plate`, `sugar_dish`, `counter`, `hop`, `stream`.
   Copie as que precisar para o episódio novo.
 
-## CHEF LIA (formato aprovado pelo usuário, intercalado com a Turma animada)
-Estilo de vídeo de receita real: mãos cozinhando em close (fotos/vídeos realistas por IA), legendas GRANDES palavra a
-palavra (branco + contorno preto, palavra falada em amarelo), e a **Lia**, bonequinha 3D delicada, linda e gentil
-(trança ruiva-dourada com florzinha, sardas, olhos cor de mel, blusa lilás, avental rosa de bolinhas, cozinha pastel),
-com voz doce e suave. Humor leve e gracioso: carinhas fofas nos ingredientes, trocadilhos meigos ("Calma, ovinho... é
-promoção!"), coraçõezinhos, contagem 3-2-1 + "TCHARAM!" com confete na hora de revelar o prato.
-- **Voz:** Keren `MPDBOuBk4rkLBByX9RF4`, `eleven_v4`, **uma** chamada `creative_generate_speech` com todas as falas
-  separadas por ` [long pause] `, `generations_count: 1`, tags suaves (`[softly]`, `[giggles]`, `[whispers]`, `[excited]`).
-- **Abertura e despedida já prontas e pagas** (`assets/lia/lia_ola.mp4` = "Oi, docinho! Eu sou a Lia!";
-  `assets/lia/lia_beijo.mp4` = "...com carinho. Beijinho!"). NÃO gere lipsync novo (custa 3.500+ créditos).
-- **Roteiro (6 a 8 falas, 45–70 s):**
-  1ª fala continua a abertura: "Hoje a gente vai fazer o/a <receita> mais <adjetivo fofo> da sua festa!" (sobre a foto do prato pronto, gancho);
-  1 fala por passo, com as quantidades certas e uma gracinha meiga; a fala da revelação tem "Prende a respiração... Tcharam!";
-  **a última fala termina exatamente em "...Comenta <PALAVRA> que eu te mando mais receitas"** (emenda com o "com carinho. Beijinho!" da despedida).
-- **Imagens:** 5 a 7 fotos 9:16 `bytedance-seedream-5-lite` (~212 créditos cada; num flow, crie o nó e ajuste o
-  aspecto para 9:16 antes de rodar): close de mãos femininas com unhas rosinha, bancada de mármore branco, luz suave,
-  cozinha pastel, sem texto e sem marca. **Desenhe o utensílio certo** (ex.: forma de pudim = aro com fundo fechado e
-  cone oco no centro; a forma das fotos tem que bater com o formato do prato pronto). Olhe cada foto antes de usar.
-  Se depois de tudo sobrar mais de 9.000 créditos, transforme 1 foto (a revelação) em vídeo `ltx-v2-fast` 6 s
-  (~1.450, start_frame = a foto); senão tudo fica como foto com zoom suave.
-- **Montagem:** `split_lines.py voz.mp3 <n> MIDIA/narr_` (sem acelerar), depois
-  `python3 scripts/lia_build.py episodes/lia_<slug>.json MIDIA "<Titulo>.mp4"` (copie `episodes/lia_modelo.json`:
-  falas, mídia de cada uma, chip do passo, ingredientes com palavra-gatilho e contador, gags e cartão final).
-  Prévia rápida de quadros: `STILL=3,10,20 python3 scripts/lia_build.py ...` → `lia_tmp/ov_*.png`.
-- Custo típico: voz ~900 + fotos ~1.300 = **~2.200 créditos**.
-- Título: `<Receita> para sua festa 🎀 Chef Lia #Shorts`. Descrição: frase fofa + receita completa + "Comenta <PALAVRA>!" + hashtags.
+## TIA ZEZÉ & JUNINHO REALISTAS (só quando o usuário pedir; ~34 mil créditos)
+Modelo aprovado: `episodios/aguardando-aprovacao/realista__nuggets-da-tia-zeze-na-airfryer.mp4` (flow C34NYyfZMb1UwmC78lEI).
+- Referências fixas: `assets/cast/zeze.png` e `assets/cast/juninho.png` ligadas em todo keyframe.
+- Keyframes 9:16 `gemini-3.1-flash-image` 1K (~700 cada, 8–10). Nada de gemini-3-pro 2K (caro demais).
+- Cada fala dos dois: nó TTS (`eleven_v4`, Zezé `tZ2oxQJXfOrGrN7iKnta`, Juninho `O4zHchxaTYyyLhoM3tNt`) ligado a
+  `ltx-audio-to-video` (imagem + áudio) = lipsync com gestos grandes (~1.7–2.9 mil por fala).
+- Passos da receita: `ltx-v2-fast` 6 s a partir do keyframe (~1.450 cada) + narração da Zezé numa chamada TTS só.
+- Final OBRIGATÓRIO: prato pronto em close + os dois saboreando, e a Zezé fecha com "Segue o canal, que sempre temos receitas novas!".
+- Montagem: `scripts/compose_realista.py` como modelo (rode na pasta com `v/L*.mp4`, `v/A*.mp4`, `v/narr.mp3`, `v/vo.mp3`) (faixa no topo, chip do passo, legenda com nome de quem fala,
+  card "RECEITA PRONTA!", selo @focusanimation1124, música a 13%).
 
 ## Episódios com BONEQUINHOS (fora do rodízio; só se o usuário pedir)
 Tia Zezé e Juninho são **bonequinhos humanos 2D** desenhados por `scripts/dolls.py` (`draw_doll(ctx, ZEZE|JUNINHO, x, y_pés, t, ...)`).
@@ -161,9 +138,8 @@ Pense numa família brasileira de verdade, exagerada até o limite. Em TODO epis
 - A receita tem que ser correta e fácil: o card de ingredientes e o texto de cada PASSO são a receita de verdade.
 
 ## Passo a passo
-1. **Créditos:** `account_get_usage`. Um episódio (Turma ou Lia) custa cerca de 2.000 a 2.500 créditos com 1 take por voz. Se
+1. **Créditos:** `account_get_usage`. Um episódio da Turma custa cerca de 2.000 a 2.500 créditos com 1 take por voz. Se
    sobrar menos de 3.000, não gere: avise o usuário (link de assinatura do resultado) e pare.
-   (Para a Chef Lia, siga a seção "CHEF LIA" no lugar dos passos 3 a 6.)
 2. **Escolha a receita:** veja os vídeos já publicados no canal (pelo conector do YouTube/Metricool) para não
    repetir. Prefira receitas da época (dezembro: pratos de festa e de fim de ano; depois, dia a dia brasileiro).
 3. **Escreva o episódio** em `episodes/<slug>.py` copiando a estrutura de `rabanada.py`:
@@ -191,9 +167,9 @@ Pense numa família brasileira de verdade, exagerada até o limite. Em TODO epis
 7. **Checagem:** extraia 6 frames nos momentos das gags (`ffmpeg -ss`) e olhe: personagens dentro da tela, balões
    sem cortar texto, sem sobreposição feia. Duração: o formato prático fica entre 1min30 e 2min30. Precisa ficar ABAIXO de 3 min (limite do Shorts); se passar, corte piadas, não passos da receita.
 8. **Publicar no YouTube** (Short, vertical) pelo conector conectado (Metricool ou Zapier):
-   - Título: `<Receita> para sua festa 😂 #Shorts` (Turma) ou `<Receita> para sua festa 🎀 Chef Lia #Shorts` (até 70 caracteres)
+   - Título: `<Receita> para sua festa 😂 #Shorts` (até 70 caracteres)
    - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal, que sempre temos receitas novas!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + `#receitaparafesta #festa`
    - Marque o conteúdo como **alterado/sintético (IA)** se a plataforma pedir.
    - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação a cada 2 dias, **17h (Brasília)**.
    - Publique como público, a menos que o usuário peça agendado ou não listado.
-9. **Relate ao usuário:** link do vídeo, receita do dia, créditos gastos e restantes. Envie também o mp4.
+9. **Não avise o usuário** de posts que deram certo (pedido dele). Só avise se os créditos estiverem acabando ou se a publicação falhar.
