@@ -36,7 +36,8 @@ Modelo: `episodes/batata3d.py`. Elenco 3D pronto e pago em `assets/cast3d/` (`<n
   Objetos novos da receita: 1 imagem com 2–3 objetos em fundo branco, recortados.
 - **Obrigatório em todo episódio 3D:** legenda grande com nome de quem fala (`subtitle`), receita escrita em cada passo
   (`step_card`), **foto REAL do prato pronto** (seedream "Real food photography", ~212) na cena final e a cena
-  `receita` com ingredientes + modo de preparo completos sobre a foto, fechando com "Segue o canal, que sempre temos
+  `receita` com a foto do prato LIMPA em tela cheia (o usuário pediu: NADA de cartão de receita por cima do prato no
+  final; a receita completa vai escrita nos passos e na descrição), fechando com "Segue o canal, que sempre temos
   receitas novas!".
 - **Falas sem corte:** separe as vozes SEMPRE com `scripts/split_lines.py` (por silêncio, já com folga no início e no
   fim) e confira: cada wav tem que começar e terminar em silêncio (abaixo de -45 dB nos últimos 60 ms). Nunca corte
