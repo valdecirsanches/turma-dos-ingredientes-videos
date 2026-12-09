@@ -31,7 +31,7 @@ while len(segs) > N:
     merge(segs, int(np.argmin(gaps)))
 assert len(segs) == N, f"{src}: got {len(segs)} segments"
 for n, (a, b) in enumerate(segs):
-    a = max(0, a * hop - int(0.04 * SR)); b = min(len(x), b * hop + int(0.08 * SR))
+    a = max(0, a * hop - int(0.06 * SR)); b = min(len(x), b * hop + int(0.18 * SR))
     y = x[a:b].copy(); f = int(0.01 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
     w = wave.open(f"{pre}{n}.wav", "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close()
