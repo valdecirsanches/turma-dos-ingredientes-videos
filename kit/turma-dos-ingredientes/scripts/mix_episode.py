@@ -30,6 +30,7 @@ for a, b in segs:
     p = m[int(a * SR):int(b * SR)]
     music = p if music is None else np.concatenate([music[:-xf], music[-xf:] * (1 - ramp) + p[:xf] * ramp, p[xf:]])
 music = music[:N] if len(music) >= N else np.pad(music, ((0, N - len(music)), (0, 0)))
+_fo = min(N, int(1.2 * SR)); music[N - _fo:] *= np.linspace(1, 0, _fo)[:, None]   # fade-out no fim
 
 voice = np.zeros((N, 2), np.float32); sfx = np.zeros((N, 2), np.float32); speech = np.zeros(N, bool)
 def place(buf, clip, t, gain=1.0):

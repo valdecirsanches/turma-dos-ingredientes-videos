@@ -28,7 +28,10 @@ for a in range(0, 12):
         L = M["base"] + a * M["phrase"]["len"] + b * M["bar"]["len"]
         if L >= total and (best is None or L < best[0]): best = (L, a, b)
 L, a, b = best
-tim["end"]["T"] = round((L - (total - tim["end"]["T"])) * 30) / 30
+if ns.get("MUSIC_FIT", True):   # estica o final até a música fechar a frase
+    tim["end"]["T"] = round((L - (total - tim["end"]["T"])) * 30) / 30
+else:                           # vídeo curto (piadas): mantém a duração e a música sai em fade
+    L, a, b = total, 0, 0
 tim["_music"] = dict(phrases=a, bars=b, length=L)
 json.dump(tim, open("timing.json", "w"), ensure_ascii=False, indent=1)
 print({n: tim[n]["T"] for n in ORDER}, "| total", round(sum(tim[n]["T"] for n in ORDER), 2), "| music", round(L, 2), f"(+{a} frases, +{b} compassos)")

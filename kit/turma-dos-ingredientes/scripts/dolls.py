@@ -95,6 +95,8 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         for k in range(7):   # babado
             ctx.new_path(); ctx.arc(-66 + k * 22, -130, 12, 0, math.pi); ctx.set_source_rgb(*hexc('ff8fbd')); ctx.fill()
         ctx.set_source_rgb(*INK); ctx.set_line_width(5); ctx.move_to(-50, -268); ctx.line_to(-30, -305); ctx.move_to(50, -268); ctx.line_to(30, -305); ctx.stroke()
+    elif getattr(d, "torso", None):   # elenco novo: roupa própria
+        d.torso(ctx, w, d)
     else:   # camiseta com estampa de estrela
         star(ctx, 0, -220, 26, (1, 0.85, 0.2))
     # braços (IK)
@@ -126,10 +128,11 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         for k in range(10):
             a = math.pi * (0.1 + 0.08 * k); ctx.arc(150 * math.cos(a) * (1 if k < 5 else -1), cy + 40 + 60 * math.sin(a), 40, 0, 2 * math.pi)
             ctx.set_source_rgb(*hexc('2b1a12')); ctx.fill()
+    if getattr(d, "back", None): d.back(ctx, cy, w, d)
     ellipse(ctx, 0, cy, 118, 112); fill_stroke(ctx, d.skin, 7)
     # orelhas
     for side in (-1, 1):
-        if d.name == "lia": continue
+        if d.name == "lia" or getattr(d, "no_ears", False): continue
         ellipse(ctx, side * 116, cy + 10, 18, 26); fill_stroke(ctx, d.skin, 5)
         if d.name == "zeze":   # argolas que balançam
             sw = math.sin(w * 6 + side) * 0.3
@@ -176,6 +179,8 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
             ctx.save(); ctx.translate(fx_ + math.cos(ang) * 18, fy_ + math.sin(ang) * 18); ctx.rotate(ang)
             ellipse(ctx, 0, 0, 14, 7); fill_stroke(ctx, (1, 1, 1), 3); ctx.restore()
         ctx.new_path(); ctx.arc(fx_, fy_, 11, 0, 2 * math.pi); fill_stroke(ctx, hexc('ffc83d'), 3)
+    elif getattr(d, "front", None):
+        d.front(ctx, cy, w, d)
     else:
         rnd = random.Random(5)
         for k in range(14):
@@ -217,7 +222,7 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
                 for k in range(3):
                     ctx.move_to(exx + side * (10 + k * 8), ey0 - 30 * big + 2); ctx.line_to(exx + side * (16 + k * 12), ey0 - 30 * big - 14); ctx.stroke()
         # sobrancelhas expressivas
-        ctx.set_source_rgb(*(hexc('a8622c') if d.name == "lia" else hexc('241812'))); ctx.set_line_width(8 if d.name == "lia" else 11); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.set_source_rgb(*(hexc('a8622c') if d.name == "lia" else getattr(d, "brow", hexc('241812')))); ctx.set_line_width(8 if d.name == "lia" else 11); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         up = {"shock": 26, "scared": 20, "happy": 8, "laugh": 10, "angry": -6, "cry": 6, "sly": 0}.get(mood, 4)
         tilt = {"angry": 14, "cry": -16, "scared": -10, "sly": 8 * side}.get(mood, 0)
         base = ey0 - 44 - up
@@ -234,7 +239,7 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
     ellipse(ctx, 0, cy + 30, 13, 10); ctx.set_source_rgba(*mix(d.skin, INK, 0.35), 1); ctx.fill()
     # boca (sincronia labial)
     my = cy + 68
-    lip = hexc('b3242c') if d.name == "zeze" else (hexc('e0457b') if d.name == "lia" else INK)
+    lip = hexc('b3242c') if d.name == "zeze" else (hexc('e0457b') if d.name == "lia" else getattr(d, "lip", INK))
     o = tk
     if mood in ("shock", "scared"): o = max(o, 0.65)
     if mood == "laugh": o = max(o, 0.75)
@@ -254,6 +259,7 @@ def draw_doll(ctx, d, x, y, t, s=None, mood="happy", talk=False, armL="rest", ar
         ctx.move_to(-30, my + 6); ctx.curve_to(-10, my + 18, 20, my + 12, 36, my - 8); ctx.set_line_width(8); ctx.set_source_rgb(*lip); ctx.stroke()
     else:
         ctx.new_path(); ctx.arc(0, my - 14, 40, 0.2 * math.pi, 0.8 * math.pi); ctx.set_line_width(8); ctx.set_source_rgb(*lip); ctx.stroke()
+    if getattr(d, "face", None): d.face(ctx, cy, w, d, o)
     if explode > 0.05:   # fumaça pelas orelhas + marca de raiva + cabelo arrepiado
         for side in (-1, 1):
             for k in range(3):
