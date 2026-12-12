@@ -5,6 +5,18 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
 
 # Turma dos Ingredientes: episódio a cada 2 dias
 
+## FORMATO ATUAL (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 17h
+- O canal saiu das receitas. Agora: piadas e "polêmicas" com comédia (sem grupos, sem pessoas reais, sem malícia,
+  nada de piada batida). Sempre termina pedindo voto/comentário ("Comenta aí: X ou Y?") + "Segue o canal".
+- Elencos: **Família Gargalhada 2D** (`scripts/cast_familia.py`: Vô Beto, Vó Nena, Tico, Paçoca; modelos
+  `episodes/piada01_pombo.py` e `episodes/debate01_feijao.py`, ~250 créditos) e **Casal realista Valdo & Cida**
+  (`assets/casal/KB|KV|KC.png`, vozes Valdo `dMmYxvCUdkSM4uTxTxxg` e Cida `liBJ2fGcbcC88GbOSkVH`,
+  lipsync `ltx-audio-to-video` SEM parâmetro de resolução, montagem `scripts/compose_casal.py`, ~22 mil créditos).
+- Vídeos curtos (20–45 s), gancho escrito no topo desde o 1º segundo, legenda grande com nome de quem fala.
+- Temas já usados ficam em `episodios/PIADAS.md` — nunca repita.
+- **Pedido do usuário:** depois que ele aprovar, agende logo no Metricool (um por dia, 17h) para não perder produção,
+  com comentário inicial puxando a votação.
+
 ## Publicação (pedido do usuário em 08/12 — obrigatório)
 - **1 vídeo POR DIA**, às 17h (Brasília), **alternando**: Tia Zezé & Juninho (realista) → Turma dos Ingredientes (3D) →
   Tia Zezé → Turma → ... Quem decide é `episodios/LOG.md` (última linha = último post agendado/publicado):
