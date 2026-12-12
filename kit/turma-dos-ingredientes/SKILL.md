@@ -5,7 +5,24 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
 
 # Turma dos Ingredientes: episódio a cada 2 dias
 
-## FORMATO ATUAL (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 10h
+## FORMATO PRINCIPAL (desde 11/12 à noite): MEME QUE ESTÁ BOMBANDO + PESSOAS REALISTAS
+Pedido do usuário: "siga esta produção de memes bombando atualmente para os próximos, mas troque sempre os personagens".
+- Antes de cada vídeo: pesquisar na web o meme/trend que está bombando AGORA no Brasil (TikTok/Reels). Usar só o FORMATO do meme
+  (bordão, gesto, situação) — nunca áudio com direitos, nunca pessoa real/famosa, nada de personagem com copyright.
+- Elenco NOVO a cada vídeo (nunca repetir personagens): choque de gerações funciona (avó/neta, avô/neto, tio/sobrinha, sogra/genro...).
+  Registrar em episodios/PIADAS.md o meme e o elenco usados.
+- Pipeline (ver scripts/compose_bebe.py e scripts/compose_six.py):
+  1. gemini-3.1-flash-image 9:16: foto base com os dois personagens; closes de cada um com a base como referência (rosto de frente, boca fechada).
+  2. eleven_v4 (1 take): vozes coerentes — idoso: Papai Noel _GO mBxe7tYxRAMLpIP3fPEp (homem) / Bianca HReOQZPV9tH5iTEnSbGo (mulher);
+     criança: Carla y9CNRBALdlEecGD3RnmT com +1,5 a +3 semitons (asetrate). Criar voz de criança é bloqueado pelo ElevenLabs.
+     Medir F0 de cada fala (/tmp/f0.py); refazer fala de homem que sair aguda (>180 Hz).
+  3. Lip-sync: heygen-avatar6 (1080p, ~720 créditos/s) em cada close com o .wav enviado via raw do GitHub (attach_reference_file).
+     NÃO usar ltx-audio-to-video para falas (boca não mexe direito). ltx só para a cena final de gargalhada em dupla.
+  4. Montagem: caixa branca com o gancho no topo, legenda amarela com chip do nome, texto grande final pedindo comentário, @focusanimation1124.
+- Custo: ~18–20 mil créditos por vídeo. Só produzir se houver saldo; com saldo baixo, avisar o usuário e usar 2D (~400).
+- Mostrar ao usuário e só agendar depois da aprovação, às 10h, no próximo dia livre.
+
+## FORMATO ANTERIOR (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 10h
 - O canal saiu das receitas. Agora: piadas e "polêmicas" com comédia (sem grupos, sem pessoas reais, sem malícia,
   nada de piada batida). Sempre termina pedindo voto/comentário ("Comenta aí: X ou Y?") + "Segue o canal".
 - Elencos: **Família Gargalhada 2D** (`scripts/cast_familia.py`: Vô Beto, Vó Nena, Tico, Paçoca; modelos
