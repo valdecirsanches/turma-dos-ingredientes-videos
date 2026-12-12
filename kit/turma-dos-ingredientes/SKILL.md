@@ -5,7 +5,23 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
 
 # Turma dos Ingredientes: episódio a cada 2 dias
 
-## FORMATO PRINCIPAL (desde 11/12 à noite): MEME QUE ESTÁ BOMBANDO + PESSOAS REALISTAS
+## REGRA ATUAL (pedido do usuário em 11/12, 23h26): INTERCALAR MEME e TRAILER, SEM APROVAÇÃO
+"intercale um meme e uma produção dessa, não preciso aprovar, pode postar que será surpresa. Superprodução".
+- 1 vídeo por dia às 10h (America/Sao_Paulo). Alternar: se o último agendado (episodios/PIADAS.md) foi meme (M..), fazer TRAILER (T..), e vice-versa.
+- NÃO precisa mais de aprovação: produzir, conferir (folha de frames + áudio) e agendar direto no Metricool. Não mandar o vídeo antes pro usuário (é surpresa).
+  Só avisar o usuário se faltar crédito ou algo falhar.
+- Pipeline preferido para os dois: Veo 3.1 Lite 720p (veo-3.1-lite-generate-001, 8 s, 9:16, generate_audio true), ~2.424 créditos por clipe,
+  imagem base gemini-3.1-flash-image como start_frame. Sempre pedir "no logos, no text" e conferir frames: cortar trechos com letreiro/marca real.
+
+### TRAILER — "filme que não existe" (scripts/compose_trailer.py; 1º: T01 Sobrevivente: Voo 12 Horas)
+- Drama épico de cinema sobre um problema bobo do dia a dia (o contraste é a piada). Elenco NOVO a cada trailer, temas variados
+  (aventura, ação, terror leve, ficção, desastre, romance épico...). Sem franquia, personagem, título ou música de filme real.
+- 4 cenas Veo sem fala (só trilha/efeitos): abertura épica (sem pessoas, texto-para-vídeo) + 3 cenas com a imagem base.
+- Narrador de trailer (eleven_v4, 1 take, várias frases numa geração): David Epic Trailer 7i7dgyCkKt4c16dLtwT3. Recortar pelos timestamps de words.
+- Montagem: barras pretas de cinema, gancho na barra de cima, legenda amarela da narração, cartela final com título dourado + "em breve na ..."
+  + pergunta para comentar. Trilha do Veo abaixa sob o narrador (sidechaincompress). ~10 mil créditos.
+
+## FORMATO MEME (desde 11/12 à noite): MEME QUE ESTÁ BOMBANDO + PESSOAS REALISTAS (referência Veo: scripts/compose_nair.py)
 Pedido do usuário: "siga esta produção de memes bombando atualmente para os próximos, mas troque sempre os personagens".
 - Antes de cada vídeo: pesquisar na web o meme/trend que está bombando AGORA no Brasil (TikTok/Reels). Usar só o FORMATO do meme
   (bordão, gesto, situação) — nunca áudio com direitos, nunca pessoa real/famosa, nada de personagem com copyright.
@@ -21,7 +37,7 @@ Pedido do usuário: "siga esta produção de memes bombando atualmente para os p
      NÃO usar ltx-audio-to-video para falas (boca não mexe direito). ltx só para a cena final de gargalhada em dupla.
   4. Montagem: caixa branca com o gancho no topo, legenda amarela com chip do nome, texto grande final pedindo comentário, @focusanimation1124.
 - Custo: ~18–20 mil créditos por vídeo. Só produzir se houver saldo; com saldo baixo, avisar o usuário e usar 2D (~400).
-- Mostrar ao usuário e só agendar depois da aprovação, às 10h, no próximo dia livre.
+- (Substituído pela REGRA ATUAL acima: agendar direto, sem aprovação, às 10h no próximo dia livre.)
 
 ## FORMATO ANTERIOR (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 10h
 - O canal saiu das receitas. Agora: piadas e "polêmicas" com comédia (sem grupos, sem pessoas reais, sem malícia,

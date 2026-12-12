@@ -10,3 +10,4 @@
 | M01 | Vovó Dirce e a neta Bia: meme do 6 7 (realista, HeyGen) | 'sessenta mais sete?' / SIX SEVEN / 'não é jogo de bingo' / pão a 6,70 e a vovó entra no meme | agendado 12/12 |
 | M02 | Vô Zé (roceiro) e o neto Davi: morango cravejado (realista, HeyGen) | 'morango agora usa joia?', R$ 28 cada, 'comprava o pé de morango, a vaca e o sítio do vizinho', 'compra mais dez!' | agendado 18/12 |
 - M03 "2026 é o novo 2016" (Vó Nair + neta Lara, Veo 3.1 Lite): agendado 19/12
+- T01 TRAILER "Sobrevivente: Voo 12 Horas" (menino no avião, 1% de bateria, último biscoito; Veo Lite + narrador David Epic Trailer 7i7dgyCkKt4c16dLtwT3): agendado 20/12
