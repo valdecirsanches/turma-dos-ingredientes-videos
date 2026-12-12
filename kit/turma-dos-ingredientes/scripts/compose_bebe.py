@@ -56,38 +56,37 @@ def overlay(name, caption, who, hook_text=HOOK, big=None):
 
 VF = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},fps={FPS},format=yuv420p"
 SEGS = [
-    ("L1", "VOVÔ", "Ô meu netinho... dá um pedacinho do biscoito pro vovô?"),
-    ("L2", "BEBÊ", "Vovô... senta aí que nós precisamos conversar. O doutor falou: NADA de açúcar pro senhor!"),
-    ("L3", "VOVÔ", "Mas é só um pedacinho!"),
-    ("L4", "BEBÊ", "Foi o que o senhor disse do pudim... da pizza... e do bolo da vovó. E o Totó viu tudo!"),
-    ("L5", "VOVÔ", "Esse menino vai ser advogado!"),
+    ("H1", "VOVÔ", "Ô meu netinho... dá um pedacinho do biscoito pro vovô?"),
+    ("H2", "BEBÊ", "Vovô... senta aí que nós precisamos conversar. O doutor falou: NADA de açúcar pro senhor!"),
+    ("H3", "VOVÔ", "Ah, mas é só um pedacinho..."),
+    ("H4", "BEBÊ", "Foi o que o senhor disse do pudim... da pizza... e do bolo da vovó. E o Totó viu tudo!"),
+    ("H5", "VOVÔ", "Esse menino vai ser advogado!"),
 ]
 parts = []
 for i, (name, who, cap) in enumerate(SEGS):
     src = f"v/{name}.mp4"; ad = dur(src)
     out = f"seg/{i:02d}_{name}.mp4"
-    if name == "L5":
-        # fala até ~3.4 s, depois as gargalhadas com a pergunta final grande
-        overlay("L5a", cap, who)
-        overlay("L5b", None, None, "Quem é o vovô do biscoito da sua família?", big="MARCA ELE AQUI!")
-        run(["ffmpeg", "-v", "error", "-y", "-i", src, "-i", "ov/L5a.png", "-i", "ov/L5b.png", "-t", f"{ad + 0.1:.3f}", "-filter_complex",
-             f"[0:v]{VF},tpad=stop_mode=clone:stop_duration=0.6[b];[b][1:v]overlay=0:0:enable='lt(t,3.5)'[c];[c][2:v]overlay=0:0:enable='gte(t,3.5)',format=yuv420p[v];"
-             f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,apad[a]",
-             "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", out])
-    else:
-        overlay(name, cap, who)
-        extra = ""
-        inputs = ["-i", src, "-i", f"ov/{name}.png"]
-        if name == "L4":   # latido do Totó logo depois de "viu tudo!"
-            inputs += ["-i", "latido.wav"]
-            extra = f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.9,adelay={int(ad*1000)-150}|{int(ad*1000)-150}[k];"
-        tail = 0.55 if name == "L4" else 0.12
-        amix = "[a0][k]amix=inputs=2:duration=longest:normalize=0[a]" if name == "L4" else "[a0]anull[a]"
-        run(["ffmpeg", "-v", "error", "-y", *inputs, "-t", f"{ad + tail:.3f}", "-filter_complex",
-             f"[0:v]{VF},tpad=stop_mode=clone:stop_duration=1[b];[b][1:v]overlay=0:0,format=yuv420p[v];"
-             f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,apad[a0];{extra}{amix}",
-             "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", out])
+    overlay(name, cap, who)
+    extra = ""
+    inputs = ["-i", src, "-i", f"ov/{name}.png"]
+    if name == "H4":   # latido do Totó logo depois de "viu tudo!"
+        inputs += ["-i", "latido.wav"]
+        extra = f"[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=0.9,adelay={int(ad*1000)-150}|{int(ad*1000)-150}[k];"
+    tail = 0.55 if name == "H4" else 0.05
+    amix = "[a0][k]amix=inputs=2:duration=longest:normalize=0[a]" if name == "H4" else "[a0]anull[a]"
+    run(["ffmpeg", "-v", "error", "-y", *inputs, "-t", f"{ad + tail:.3f}", "-filter_complex",
+         f"[0:v]{VF},tpad=stop_mode=clone:stop_duration=1[b];[b][1:v]overlay=0:0,format=yuv420p[v];"
+         f"[0:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,apad[a0];{extra}{amix}",
+         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", out])
     parts.append(out)
+
+# final: gargalhadas (vovô abraça e levanta o neto, Totó pula) com a pergunta para comentar
+overlay("RISO", None, None, "Quem é o vovô do biscoito da sua família?", big="MARCA ELE AQUI!")
+rd = dur("riso.wav") + 0.3
+run(["ffmpeg", "-v", "error", "-y", "-ss", "2.6", "-i", "v/L5.mp4", "-i", "ov/RISO.png", "-i", "riso.wav", "-t", f"{rd:.3f}", "-filter_complex",
+     f"[0:v]{VF},tpad=stop_mode=clone:stop_duration=2[b];[b][1:v]overlay=0:0,format=yuv420p[v];[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,apad[a]",
+     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-c:a", "aac", "-b:a", "192k", "seg/09_RISO.mp4"])
+parts.append("seg/09_RISO.mp4")
 
 open("list.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
 run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
