@@ -9,3 +9,4 @@
 | 2026-12-12 | Casal Valdo & Cida: 17°C ou 25°C (realista) — Metricool 17h | casal |
 | 2026-12-13 | Debate: feijão por cima ou por baixo (Família Gargalhada 2D) — Metricool 17h | debate |
 | 2026-12-14 | Piada: a internet do Vô (Família Gargalhada 2D) — Metricool 17h | piada |
+| 2026-12-15 | Remake: Cadê o bolo? (Família Gargalhada 2D) — Metricool 17h | remake |
