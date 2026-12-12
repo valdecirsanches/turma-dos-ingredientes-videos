@@ -14,7 +14,7 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
   lipsync `ltx-audio-to-video` SEM parâmetro de resolução, montagem `scripts/compose_casal.py`, ~22 mil créditos).
 - Vídeos curtos (20–45 s), gancho escrito no topo desde o 1º segundo, legenda grande com nome de quem fala.
 - Temas já usados ficam em `episodios/PIADAS.md` — nunca repita.
-- **Pedido do usuário:** depois que ele aprovar, agende logo no Metricool (um por dia, 17h) para não perder produção,
+- **Pedido do usuário:** depois que ele aprovar, agende logo no Metricool (um por dia, 10h) para não perder produção,
   com comentário inicial puxando a votação.
 
 ## Publicação (pedido do usuário em 08/12 — obrigatório)
@@ -205,6 +205,6 @@ Pense numa família brasileira de verdade, exagerada até o limite. Em TODO epis
    - Título: `<Receita> para sua festa 😂 #Shorts` (até 70 caracteres)
    - Descrição: 1 frase engraçada do episódio + receita completa (ingredientes e passos) + "Segue o canal, que sempre temos receitas novas!" + hashtags `#receitas #receitasfaceis #humor #animacao #shorts` + `#receitaparafesta #festa`
    - Marque o conteúdo como **alterado/sintético (IA)** se a plataforma pedir.
-   - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação a cada 2 dias, **17h (Brasília)**.
+   - "Conteúdo para crianças": **Não** (padrão adotado; o usuário pode mudar). Publicação a cada 2 dias, **10h (Brasília)**.
    - Publique como público, a menos que o usuário peça agendado ou não listado.
 9. **Não avise o usuário** de posts que deram certo (pedido dele). Só avise se os créditos estiverem acabando ou se a publicação falhar.
