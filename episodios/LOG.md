@@ -12,3 +12,4 @@
 | 2026-12-15 | Debate: feijão por cima ou por baixo (Família Gargalhada 2D) — Metricool 10h | debate |
 | 2026-12-16 | Piada: a internet do Vô (Família Gargalhada 2D) — Metricool 10h | piada |
 | 2026-12-17 | Remake: Cadê o bolo? (Família Gargalhada 2D) — Metricool 10h | remake |
+| 2026-12-18 | Meme morango cravejado: Vô Zé e o neto Davi (realista, HeyGen) — Metricool 10h | meme |
