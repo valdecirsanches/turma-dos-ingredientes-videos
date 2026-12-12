@@ -6,8 +6,9 @@
 | 2026-12-07 | Pudim de leite (Chef Lia) — Metricool 10h | lia |
 | 2026-12-09 | Nuggets da Tia Zezé na airfryer (realista) — Metricool 17h | realista |
 | 2026-12-10 | Batata-doce rústica na airfryer (Turma 3D) — Metricool 17h | animado3d |
-| 2026-12-12 | Bebê dá lição de moral no vovô (realista, HeyGen) — Metricool 10h | realista |
-| 2026-12-13 | Casal Valdo & Cida: 17°C ou 25°C (realista) — Metricool 10h | casal |
-| 2026-12-14 | Debate: feijão por cima ou por baixo (Família Gargalhada 2D) — Metricool 10h | debate |
-| 2026-12-15 | Piada: a internet do Vô (Família Gargalhada 2D) — Metricool 10h | piada |
-| 2026-12-16 | Remake: Cadê o bolo? (Família Gargalhada 2D) — Metricool 10h | remake |
+| 2026-12-12 | Meme 6 7: Vovó Dirce e a neta Bia (realista, HeyGen) — Metricool 10h | meme |
+| 2026-12-13 | Bebê dá lição de moral no vovô (realista, HeyGen) — Metricool 10h | realista |
+| 2026-12-14 | Casal Valdo & Cida: 17°C ou 25°C (realista) — Metricool 10h | casal |
+| 2026-12-15 | Debate: feijão por cima ou por baixo (Família Gargalhada 2D) — Metricool 10h | debate |
+| 2026-12-16 | Piada: a internet do Vô (Família Gargalhada 2D) — Metricool 10h | piada |
+| 2026-12-17 | Remake: Cadê o bolo? (Família Gargalhada 2D) — Metricool 10h | remake |
