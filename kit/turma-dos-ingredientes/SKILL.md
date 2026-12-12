@@ -14,7 +14,8 @@ Pedido do usuário: "siga esta produção de memes bombando atualmente para os p
 - Pipeline (ver scripts/compose_bebe.py e scripts/compose_six.py):
   1. gemini-3.1-flash-image 9:16: foto base com os dois personagens; closes de cada um com a base como referência (rosto de frente, boca fechada).
   2. eleven_v4 (1 take): vozes coerentes — idoso: Papai Noel _GO mBxe7tYxRAMLpIP3fPEp (homem) / Bianca HReOQZPV9tH5iTEnSbGo (mulher);
-     criança: Carla y9CNRBALdlEecGD3RnmT com +1,5 a +3 semitons (asetrate). Criar voz de criança é bloqueado pelo ElevenLabs.
+     vô (grave, interior): Jaan Hsrdp9vv51A8JfLqfIH8 (ok); EVITAR Sergio Funny e Manoel Lopes (agudos);
+     adolescente: Zel O4zHchxaTYyyLhoM3tNt; criança: Carla y9CNRBALdlEecGD3RnmT com +1,5 a +3 semitons (asetrate). Criar voz de criança é bloqueado pelo ElevenLabs.
      Medir F0 de cada fala (/tmp/f0.py); refazer fala de homem que sair aguda (>180 Hz).
   3. Lip-sync: heygen-avatar6 (1080p, ~720 créditos/s) em cada close com o .wav enviado via raw do GitHub (attach_reference_file).
      NÃO usar ltx-audio-to-video para falas (boca não mexe direito). ltx só para a cena final de gargalhada em dupla.
