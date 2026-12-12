@@ -5,5 +5,5 @@
 | 01 | Internet do tempo do Vô | Pombo-correio "digitando" por 3 dias; Vó: "visualizava e não respondia, igual você, Beto!" | agendado |
 | D01 | Feijão por cima ou por baixo do arroz? | Vô x Vó brigam; Tico: "separado"; Vó: "esse menino não é da nossa família!"; votação CIMA/EMBAIXO/SEPARADO | agendado |
 | C01 | Ar-condicionado 17°C ou 25°C (casal Valdo & Cida, realista) | briga, guerra pela coberta, 'te amo... só não encosta no controle'; votação TIME 17 x TIME 25 | agendado |
-| R01 | Remake do hit 'Cadê o bolo?' (15 mil) — Vó Nena, Tico e Vô Beto | bolo 'guardado dentro de mim'; Vô com bigode de chocolate; 'quem é o ladrão de bolo da sua casa?' | agendado 15/12 |
-| B01 | Bebê dá lição de moral no vovô (realista, bebê + cachorrinho Totó) | 'nada de açúcar pro senhor', pudim/pizza/bolo da vovó, 'vai ser advogado', gargalhadas | aguardando aprovação |
+| R01 | Remake do hit 'Cadê o bolo?' (15 mil) — Vó Nena, Tico e Vô Beto | bolo 'guardado dentro de mim'; Vô com bigode de chocolate; 'quem é o ladrão de bolo da sua casa?' | agendado 16/12 |
+| B01 | Bebê dá lição de moral no vovô (realista, bebê + cachorrinho Totó) | 'nada de açúcar pro senhor', pudim/pizza/bolo da vovó, 'vai ser advogado', gargalhadas | agendado 12/12 |
