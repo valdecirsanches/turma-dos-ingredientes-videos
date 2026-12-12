@@ -130,7 +130,7 @@ def subtitle(ctx, scene, t):
             who = l["who"]; p = clamp((t - l["start"]) / 0.18)
             size = 50 if who != "narr" else 44
             font(ctx, size); lines = wrapc(ctx, l["text"], 940)
-            lh = size * 1.22; top = 1480
+            lh = size * 1.22; top = globals().get("SUB_TOP", 1480)
             ctx.save(); ctx.translate(W / 2, top); q = back_out(clamp(p)); ctx.scale(q, q); ctx.translate(-W / 2, -top)
             bw = max(ctx.text_extents(s).x_advance for s in lines) + 70
             bh = lh * len(lines) + 46
