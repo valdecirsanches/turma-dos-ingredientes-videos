@@ -5,7 +5,7 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
 
 # Turma dos Ingredientes: episódio a cada 2 dias
 
-## FORMATO ATUAL (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 17h
+## FORMATO ATUAL (desde 11/12): HUMOR E POLÊMICA DE COSTUME — 1 vídeo por dia às 10h
 - O canal saiu das receitas. Agora: piadas e "polêmicas" com comédia (sem grupos, sem pessoas reais, sem malícia,
   nada de piada batida). Sempre termina pedindo voto/comentário ("Comenta aí: X ou Y?") + "Segue o canal".
 - Elencos: **Família Gargalhada 2D** (`scripts/cast_familia.py`: Vô Beto, Vó Nena, Tico, Paçoca; modelos
@@ -18,7 +18,7 @@ description: Produz e publica os episódios da série de receitas Turma dos Ingr
   com comentário inicial puxando a votação.
 
 ## Publicação (pedido do usuário em 08/12 — obrigatório)
-- **1 vídeo POR DIA**, às 17h (Brasília), **alternando**: Tia Zezé & Juninho (realista) → Turma dos Ingredientes (3D) →
+- **1 vídeo POR DIA**, às 10h (Brasília), **alternando**: Tia Zezé & Juninho (realista) → Turma dos Ingredientes (3D) →
   Tia Zezé → Turma → ... Quem decide é `episodios/LOG.md` (última linha = último post agendado/publicado):
   - se já existe post para hoje (ou data futura) no LOG → não faça nada;
   - se o último foi `realista` → hoje é Turma 3D (`animado3d`); se foi `animado`/`animado3d` → hoje é `realista`.
