@@ -17,3 +17,4 @@
 - 20/12 10h — 2026-12-20-trailer-sobrevivente-voo-12-horas.mp4 (TRAILER) — agendado no Metricool
 - 21/12 10h — 2026-12-21-dona-cleide-coisas-que-eu-faria-se-ficasse-doida.mp4 (MEME 2D) — agendado no Metricool
 - 22/12 10h — 2026-12-22-o-gps-mais-sincero-do-brasil.mp4 (CARICATURA 2D) — agendado no Metricool
+- 23/12 10h — 2026-12-23-super-tico-vs-monstro-do-feijao.mp4 (FAMÍLIA 2D) — agendado no Metricool
