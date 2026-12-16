@@ -12,3 +12,4 @@
 - M03 "2026 é o novo 2016" (Vó Nair + neta Lara, Veo 3.1 Lite): agendado 19/12
 - T01 TRAILER "Sobrevivente: Voo 12 Horas" (menino no avião, 1% de bateria, último biscoito; Veo Lite + narrador David Epic Trailer 7i7dgyCkKt4c16dLtwT3): agendado 20/12
 - M04 2D LISTA "Coisas que eu faria se ficasse doida" (Dona Cleide 2D; áudio de 11 min no grupo, todos os botões do elevador, pote de brigadeiro, reunião fantasiada; final "pessoa muito equilibrada"; voz Bianca; Veo Lite 2D): agendado 21/12
+- M05 CARICATURA 2D GROTESCA "O GPS mais sincero do Brasil" (Seu Genésio; GPS debochado: tanto faz o lado, radar falso, recalculando escolhas de vida, leva pra academia paga desde janeiro, trava as portas até 30 abdominais; voz GPS Bruna da Costa AKXBn24T1f9tvTDnWzWT): agendado 22/12
