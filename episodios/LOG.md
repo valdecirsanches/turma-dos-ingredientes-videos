@@ -15,3 +15,4 @@
 | 2026-12-18 | Meme morango cravejado: Vô Zé e o neto Davi (realista, HeyGen) — Metricool 10h | meme |
 - 19/12 10h — 2026-12-19-vo-nair-2026-novo-2016.mp4 (Veo) — agendado no Metricool
 - 20/12 10h — 2026-12-20-trailer-sobrevivente-voo-12-horas.mp4 (TRAILER) — agendado no Metricool
+- 21/12 10h — 2026-12-21-dona-cleide-coisas-que-eu-faria-se-ficasse-doida.mp4 (MEME 2D) — agendado no Metricool
