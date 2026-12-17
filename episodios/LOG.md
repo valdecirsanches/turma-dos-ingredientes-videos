@@ -25,3 +25,4 @@
 - 27/12 10h — 2026-12-27-a-vo-se-achava-rica.mp4 (3D MUDO) — agendado no Metricool
 - 28/12 10h — 2026-12-28-o-cafe-surpresa.mp4 (3D MUDO, hashtags mundiais) — agendado no Metricool
 - 29/12 10h — 2026-12-29-a-faxina-do-sonho.mp4 (3D MUDO, hashtags mundiais) — agendado no Metricool
+- 30/12 10h — 2026-12-30-ela-cuida-dele-com-carinho.mp4 (3D MUDO fiel, hashtags mundiais) — agendado no Metricool
