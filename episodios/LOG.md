@@ -24,3 +24,4 @@
 - 26/12 10h — 2026-12-26-vo-zeca-e-vo-cida-contra-o-obvio.mp4 (CASAL 2D MUDO) — agendado no Metricool
 - 27/12 10h — 2026-12-27-a-vo-se-achava-rica.mp4 (3D MUDO) — agendado no Metricool
 - 28/12 10h — 2026-12-28-o-cafe-surpresa.mp4 (3D MUDO, hashtags mundiais) — agendado no Metricool
+- 29/12 10h — 2026-12-29-a-faxina-do-sonho.mp4 (3D MUDO, hashtags mundiais) — agendado no Metricool
