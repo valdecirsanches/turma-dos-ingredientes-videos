@@ -22,3 +22,4 @@
 - 25/12 10h — 2026-12-25-amigo-secreto-familia-bigode-2d.mp4 (AMIGO SECRETO 2D CARICATO) — agendado no Metricool
 - 16/12 22h28 — FILA REORGANIZADA: Amigo Secreto 2D passou para 17/12 10h; os demais andaram +1 dia (bolo 18, morango 19, Vó Nair 20, trailer voo 21, Dona Cleide 22, GPS 23, Super Tico 24, Esquadrão 25). Nomes dos arquivos mantêm a data original.
 - 26/12 10h — 2026-12-26-vo-zeca-e-vo-cida-contra-o-obvio.mp4 (CASAL 2D MUDO) — agendado no Metricool
+- 27/12 10h — 2026-12-27-a-vo-se-achava-rica.mp4 (3D MUDO) — agendado no Metricool
