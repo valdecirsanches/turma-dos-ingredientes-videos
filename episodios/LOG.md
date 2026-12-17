@@ -19,4 +19,4 @@
 - 22/12 10h — 2026-12-22-o-gps-mais-sincero-do-brasil.mp4 (CARICATURA 2D) — agendado no Metricool
 - 23/12 10h — 2026-12-23-super-tico-vs-monstro-do-feijao.mp4 (FAMÍLIA 2D) — agendado no Metricool
 - 24/12 10h — 2026-12-24-esquadrao-hortifruti-caso-do-queijo-furado.mp4 (TURMA DOS LEGUMES 3D) — agendado no Metricool
-- 25/12 10h — 2026-12-25-amigo-secreto-familia-louca.mp4 (AMIGO SECRETO REALISTA) — agendado no Metricool
+- 25/12 10h — 2026-12-25-amigo-secreto-familia-bigode-2d.mp4 (AMIGO SECRETO 2D CARICATO) — agendado no Metricool
