@@ -23,3 +23,4 @@
 - R04 ELA CUIDA DELE COM CARINHO (3D, mudo, plano único, versão FIEL à referência do usuário): ela varre, limpa a boca dele, pega o docinho, limpa os dedos dele, come o doce e sai varrendo; ele fica de mãos vazias e sorri: agendado 30/12
 - R05 (31/12) Vó Lúcia serve 'docinhos' que são máscaras faciais comprimidas; Vô Antônio come, ela põe uma na água e vira máscara — ele se horroriza. (Kling 4, 1080p, plano contínuo)
 - R06 (01/01) Chumbo trocado: Vô põe sal no café da Vó; ela põe pimenta no suco dele; ele bebe o café salgado para apagar o fogo; ela ri tanto que as toalhas desabam nela. (Kling 4 30s 1080p)
+- E01 (02/01) O guarda-chuva vermelho: jovem Lúcia, em vez de dar uma nota, compra guarda-chuvas para o jovem Antônio vender; ele prospera, guarda a nota emoldurada, reencontro, casamento sob o guarda-chuva vermelho, velhinhos hoje. (Kling 4 30s + correção 10s, 1080p)
