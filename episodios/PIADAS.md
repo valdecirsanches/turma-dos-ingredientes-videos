@@ -22,3 +22,4 @@
 - R03 A FAXINA DO SONHO (3D, mudo, Lúcia e Antônio; inspirado em referência do usuário): ele come sonho com açúcar, ela varre em volta, espana a barba (nuvem de açúcar), limpa a boca dele igual mãe, confisca o sonho e come escondido, sai marchando comendo; ele fica com a pazinha de migalhas, come uma migalha com dignidade, ela manda beijo: agendado 29/12
 - R04 ELA CUIDA DELE COM CARINHO (3D, mudo, plano único, versão FIEL à referência do usuário): ela varre, limpa a boca dele, pega o docinho, limpa os dedos dele, come o doce e sai varrendo; ele fica de mãos vazias e sorri: agendado 30/12
 - R05 (31/12) Vó Lúcia serve 'docinhos' que são máscaras faciais comprimidas; Vô Antônio come, ela põe uma na água e vira máscara — ele se horroriza. (Kling 4, 1080p, plano contínuo)
+- R06 (01/01) Chumbo trocado: Vô põe sal no café da Vó; ela põe pimenta no suco dele; ele bebe o café salgado para apagar o fogo; ela ri tanto que as toalhas desabam nela. (Kling 4 30s 1080p)
