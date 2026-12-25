@@ -1,0 +1,75 @@
+{
+  "date": "17/12/2026",
+  "title": "Nissan elétricos no Brasil, bateria sólida da CATL e Tarifa Hora Certa",
+  "voice_id": "hlq7K86mwNAjLpvQ9uMz",
+  "segments": [
+    {
+      "kind": "intro",
+      "chip": "NOTÍCIAS DO DIA",
+      "color": "#FFD23F",
+      "headline": "Elétricos, energia limpa e um destino de vento",
+      "teasers": ["Nissan elétricos", "Bateria sólida", "Tarifa Hora Certa"],
+      "text": "Nissan com dois elétricos a caminho, bateria de estado sólido da CATL e uma tarifa nova que mexe com quem tem energia solar. Bora pras notícias de hoje!"
+    },
+    {
+      "kind": "car",
+      "chip": "CARRO ELÉTRICO",
+      "color": "#3DDC97",
+      "headline": "Nissan confirma Arizon e Primera elétricos no Brasil",
+      "pin": "1º tri 2027",
+      "stat": "1 em 5",
+      "stat_label": "carros vendidos já é elétrico ou híbrido",
+      "source": "Fonte: Nissan via TV SIM Brasil",
+      "text": "A Nissan confirmou dois elétricos para o Brasil no primeiro trimestre de 2027: o SUV Arizon e o sedã Primera. Junto vem o X-Trail com sistema e-Power, um híbrido em que só o motor elétrico move as rodas. E o motivo é claro: um em cada cinco carros vendidos no país já é elétrico ou híbrido."
+    },
+    {
+      "kind": "battery",
+      "chip": "BATERIA",
+      "color": "#FFD23F",
+      "headline": "CATL publica 7 patentes de bateria de estado sólido",
+      "fill": 0.6,
+      "fill_label": "fase de testes",
+      "stat": "7",
+      "stat_label": "patentes · produção em pequenos lotes em 2027",
+      "source": "Fonte: CarNewsChina / electrive",
+      "text": "A CATL, gigante chinesa das baterias, publicou sete pedidos de patente de bateria de estado sólido, com eletrólito de sulfeto. Mas calma: ela ainda testa células pequenas, de vinte ampère-hora, e mira uma produção em pequenos lotes em 2027."
+    },
+    {
+      "kind": "clock",
+      "chip": "ENERGIA SOLAR",
+      "color": "#FF9F1C",
+      "headline": "Aneel aprova a Tarifa Hora Certa: o preço muda com o horário",
+      "stat": "abr/2028",
+      "stat_label": "início para quem consome 1.800 kWh/mês ou mais",
+      "source": "Fonte: ANEEL (11/12) via Boa Informação",
+      "text": "Para quem tem energia solar, atenção: a Aneel aprovou a Tarifa Hora Certa, em que o preço da energia muda conforme o horário do dia. Os créditos solares passam a ser compensados pelo valor da energia em cada horário. A regra começa em abril de 2028 para quem consome mil e oitocentos quilowatts-hora por mês ou mais, e vai descendo até quinhentos em 2031."
+    },
+    {
+      "kind": "wind",
+      "chip": "ENERGIA EÓLICA",
+      "color": "#7BDFF2",
+      "headline": "Alemanha bate recorde de eólicas no mar em 2026",
+      "stat": "2,4 GW",
+      "stat_label": "de eólica offshore instalada no ano",
+      "source": "Fonte: Recharge News (16/12)",
+      "text": "Agora, a energia que vem do vento: a Alemanha instalou dois vírgula quatro gigawatts de eólicas no mar em 2026, um recorde. E as eólicas em terra e a energia solar também bateram recorde por lá."
+    },
+    {
+      "kind": "kite",
+      "chip": "DESTINO DO DIA",
+      "color": "#2EC4F1",
+      "headline": "São Miguel do Gostoso (RN): vento que gera energia e kitesurf",
+      "stat": "10,7 GW",
+      "stat_label": "de usinas eólicas no Rio Grande do Norte",
+      "source": "Fonte: Agora RN / Correio Braziliense",
+      "text": "Destino do dia: São Miguel do Gostoso, a cem quilômetros de Natal. Os mesmos ventos que fazem do Rio Grande do Norte um dos maiores polos eólicos do Brasil, com mais de dez gigawatts, transformaram a vila num paraíso do kitesurf. Dica de viagem: faça o passeio de buggy pelas dunas e repare nos parques eólicos pela estrada."
+    },
+    {
+      "kind": "outro",
+      "chip": "AMANHÃ TEM MAIS",
+      "color": "#FFD23F",
+      "headline": "Qual notícia te surpreendeu mais?",
+      "text": "Qual dessas notícias te surpreendeu mais? Comenta aí e segue o canal. Amanhã tem mais!"
+    }
+  ]
+}

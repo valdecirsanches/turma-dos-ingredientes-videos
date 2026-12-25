@@ -1,0 +1,45 @@
+{
+  "date": "17/12/2026",
+  "title": "Nissan confirma dois elétricos no Brasil para 2027",
+  "voice_id": "hlq7K86mwNAjLpvQ9uMz",
+  "segments": [
+    {
+      "kind": "car",
+      "chip": "NOTÍCIA DO DIA",
+      "color": "#FF5A5F",
+      "headline": "Nissan vai trazer dois elétricos ao Brasil",
+      "pin": "1º tri 2027",
+      "text": "A Nissan acabou de confirmar: dois carros cem por cento elétricos chegam ao Brasil já no começo de 2027."
+    },
+    {
+      "kind": "car",
+      "chip": "O QUE MUDA",
+      "color": "#3DDC97",
+      "headline": "SUV Arizon e sedã Primera, ambos elétricos",
+      "pin": "1º tri 2027",
+      "stat": "2",
+      "stat_label": "elétricos + X-Trail híbrido e-Power",
+      "source": "Fonte: Nissan via TV SIM Brasil (17/12)",
+      "text": "São o SUV Arizon e o sedã Primera. Junto vem o X-Trail com sistema e-Power, um híbrido em que só o motor elétrico move as rodas."
+    },
+    {
+      "kind": "bars",
+      "chip": "POR QUE IMPORTA",
+      "color": "#FFD23F",
+      "headline": "O mercado elétrico já pesa no Brasil",
+      "bars": [["Elétricos e híbridos", 1], ["Demais carros", 4]],
+      "rank": false,
+      "stat": "1 em 5",
+      "stat_label": "carros vendidos já é elétrico ou híbrido",
+      "source": "Fonte: TV SIM Brasil",
+      "text": "O motivo: um em cada cinco carros vendidos no país já é elétrico ou híbrido. Mais marcas, mais concorrência, e a tendência é preço caindo."
+    },
+    {
+      "kind": "outro",
+      "chip": "AMANHÃ TEM MAIS",
+      "color": "#FFD23F",
+      "headline": "Você trocaria seu carro por um elétrico?",
+      "text": "Você trocaria seu carro por um elétrico? Comenta aí e segue o canal. Amanhã tem mais!"
+    }
+  ]
+}
