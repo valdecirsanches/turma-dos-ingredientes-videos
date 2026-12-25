@@ -93,8 +93,16 @@ Pastas: `scripts/` (render.py, mix.py, split_lines.py, make_episode.sh), `assets
    5. Repita `getScheduledPosts` (blogId 9021222) a cada minuto até `status: PUBLISHED` com `publicUrl`
       (até uns 15 minutos). Se der erro, relate ao usuário com a mensagem exata.
 
-   **Plano B, só se o push no GitHub falhar: publicar via Claude in Chrome** (envia o `_up.mp4` pelo navegador do
-   usuário; precisa do computador ligado com o Chrome e a extensão):
+   **Plano B, só se o push no GitHub falhar: Metricool via Google Drive** (também funciona na nuvem):
+   1. `sha256sum` do `_up.mp4`. Chame `create_file` do Google Drive com `title` = nome do arquivo,
+      `contentMimeType` `video/mp4`, `disableConversionToGoogleType` true e `base64Content` como referência de
+      arquivo: `sha256:<hash>:<caminho absoluto do _up.mp4>` (nunca digite o base64).
+   2. `share_file` com `permissionId` `anyoneWithLink`, `role` `reader` → `shareableLink`.
+   3. `createScheduledPost` igual ao passo 4 acima, com `media` [shareableLink].
+   4. Confira com `getScheduledPosts` a cada 2 a 3 minutos até `status: PUBLISHED` e `publicUrl`.
+
+   **Plano C, só se GitHub e Drive falharem: Metricool via Claude in Chrome** (exige a ferramenta `file_upload`
+   e o computador do usuário ligado com o Chrome e a extensão):
    1. Carregue a skill `anthropic-skills:chrome-browser`. Abra uma aba nova em
       `https://app.metricool.com/planner?blogId=9021222&userId=6826638` e confirme que o topo mostra
       **FOCUS mensagens**.
@@ -111,7 +119,7 @@ Pastas: `scripts/` (render.py, mix.py, split_lines.py, make_episode.sh), `assets
    6. Seta ao lado de **Schedule** → **Publish now** (ou Schedule com data/hora, se for agendar) → clique no botão.
    7. Confirme com `getScheduledPosts` (blogId 9021222) até aparecer `status: PUBLISHED` e `publicUrl`.
       Feche a aba que você abriu.
-   Se o Chrome não estiver disponível (extensão desconectada, computador desligado), não insista:
+   Se nem o GitHub, nem o Drive, nem o Chrome funcionarem, não insista:
    envie o mp4 ao usuário com título e descrição prontos e diga que a publicação ficou pendente.
 
 9. **Relate ao usuário:** link do Short, a notícia escolhida (1 frase), fonte, créditos gastos e restantes.
