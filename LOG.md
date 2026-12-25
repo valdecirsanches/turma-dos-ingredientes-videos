@@ -4,3 +4,4 @@
 2026-12-18: 02/01 refeito com 7 cenas (ascensão, reencontro na loja, namoro e pedido) — 57s, ~45k créditos extras.
 2026-12-18: 02/01 correções: Antônio maltratado no encontro, quadro pendurado realista, reencontro sem chuva interna e sem quadro duplicado — 61s.
 2026-12-25: fila 25/12–02/01 refeita (padrão v2: gancho curto grande, abertura rápida, final 1,8s, capa própria, hashtags PT) e migrada para a marca Metricool 9241035.
+2026-12-25: fila antiga (conta maraljsanches, marca 8625983) de 26/12–01/01 apagada; v2 ativados na marca 9241035 (26/12–02/01). Conta antiga está no plano grátis (20 posts/mês).
