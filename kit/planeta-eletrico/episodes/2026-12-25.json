@@ -1,0 +1,45 @@
+{
+  "date": "25/12/2026",
+  "title": "Recorde: 28,3% dos carros novos vendidos no Brasil são eletrificados",
+  "voice_id": "hlq7K86mwNAjLpvQ9uMz",
+  "segments": [
+    {
+      "kind": "car",
+      "chip": "RECORDE",
+      "color": "#FF5A5F",
+      "headline": "Quase 3 em cada 10 carros novos já são eletrificados",
+      "pin": "Brasil",
+      "text": "Recorde! Quase três em cada dez carros novos vendidos no Brasil em novembro já foram elétricos ou híbridos."
+    },
+    {
+      "kind": "bars",
+      "chip": "OS NÚMEROS",
+      "color": "#3DDC97",
+      "headline": "Eletrificados vendidos de janeiro a novembro",
+      "bars": [["Híbridos (mil)", 339.2], ["Elétricos puros (mil)", 208.9]],
+      "rank": false,
+      "stat": "28,3%",
+      "stat_label": "das vendas de novembro · 62.235 carros",
+      "source": "Fonte: Fenabrave e ABVE",
+      "text": "Segundo a Fenabrave e a ABVE, os eletrificados foram vinte e oito vírgula três por cento das vendas de novembro: mais de sessenta e dois mil carros num mês só. De janeiro a novembro, já são quinhentos e quarenta e oito mil."
+    },
+    {
+      "kind": "car",
+      "chip": "POR QUE IMPORTA",
+      "color": "#FFD23F",
+      "headline": "BYD já é a 3ª marca mais vendida do Brasil",
+      "pin": "3ª marca",
+      "stat": "3ª",
+      "stat_label": "BYD no ranking geral, à frente da GM",
+      "source": "Fonte: Fenabrave via TV SIM Brasil",
+      "text": "Os híbridos ainda vendem mais, mas os elétricos puros são os que crescem mais rápido. E a BYD, que só vende elétricos e híbridos, já é a terceira marca mais vendida do país, à frente da GM."
+    },
+    {
+      "kind": "outro",
+      "chip": "AMANHÃ TEM MAIS",
+      "color": "#FFD23F",
+      "headline": "Você ainda compraria um carro só a gasolina?",
+      "text": "E você, ainda compraria um carro só a gasolina? Comenta aí e segue o canal. Amanhã tem mais!"
+    }
+  ]
+}
